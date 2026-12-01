@@ -319,11 +319,13 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
 .hero-pausa[aria-pressed="true"] .icona-play { display: inline; }
 
 /* --- le buste sul mare: una flottiglia che galleggia sotto l'orizzonte del video --- */
+/* a tutta larghezza, come un banco: le buste riempiono lo schermo da bordo a bordo,
+   le esterne escono un poco dai lati e il fondo della fila è tagliato dal bordo basso */
 .hero-pack {
-  --pack: clamp(7rem, 12.5vw, 12.5rem);
-  position: absolute; left: 0; right: 0; bottom: clamp(1rem, 4vh, 2.5rem); z-index: 2;   /* sopra il velo e la sfumatura del fondo */
-  display: flex; justify-content: center; align-items: flex-end; gap: clamp(0.75rem, 2vw, 2rem);
-  margin: 0; padding: 0 var(--gutter); list-style: none;
+  --pack: 16.4vw;
+  position: absolute; left: 0; right: 0; bottom: calc(var(--pack) * -0.16); z-index: 2;   /* sopra il velo e la sfumatura del fondo */
+  display: flex; justify-content: center; align-items: flex-end; gap: 0.4vw;
+  margin: 0; padding: 0; list-style: none;
 }
 /* disposte ad arco, come un ventaglio: --c è la distanza dal centro della fila (-2,5 … 2,5 con sei buste);
    le centrali stanno più in alto, le esterne scendono, si aprono verso fuori e rimpiccioliscono un poco */
@@ -331,9 +333,9 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
 .hero-pack-voce {
   --c: calc(var(--i) - 2.5);
   flex: none;
-  width: calc(var(--pack) * (1 - var(--c) * var(--c) * 0.012 * var(--arco)));
-  margin-bottom: calc((6.25 - var(--c) * var(--c)) * 0.55rem * var(--arco));
-  rotate: calc(var(--c) * 3.5deg * var(--arco));
+  width: var(--pack);
+  margin-bottom: calc((6.25 - var(--c) * var(--c)) * var(--pack) * 0.028 * var(--arco));
+  rotate: calc(var(--c) * 5deg * var(--arco));
   transform-origin: 50% 100%;
 }
 .hero-pack-link { position: relative; display: block; color: var(--carta); text-decoration: none; transition: translate 320ms var(--ease-out); }
