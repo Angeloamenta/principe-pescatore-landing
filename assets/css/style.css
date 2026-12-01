@@ -321,24 +321,24 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
 /* --- le buste sul mare: una flottiglia che galleggia sotto l'orizzonte del video --- */
 .hero-pack {
   --pack: clamp(7rem, 12.5vw, 12.5rem);
-  position: absolute; left: 0; right: 0; bottom: clamp(0.5rem, 3vh, 2rem); z-index: 1;
+  position: absolute; left: 0; right: 0; bottom: clamp(1rem, 4vh, 2.5rem); z-index: 2;   /* sopra il velo e la sfumatura del fondo */
   display: flex; justify-content: center; align-items: flex-end; gap: clamp(0.75rem, 2vw, 2rem);
   margin: 0; padding: 0 var(--gutter); list-style: none;
 }
-/* posizioni sfalsate: chi è più in alto è più lontano, quindi più piccolo */
-.hero-pack-voce { --alza: 0rem; --scala: 1; flex: none; width: calc(var(--pack) * var(--scala)); margin-bottom: var(--alza); }
-.hero-pack-voce:nth-child(1) { --alza: 1.6rem; --scala: 0.9; }
-.hero-pack-voce:nth-child(2) { --alza: 0.2rem; }
-.hero-pack-voce:nth-child(3) { --alza: 2.4rem; --scala: 0.86; }
-.hero-pack-voce:nth-child(4) { --alza: 0.6rem; --scala: 0.96; }
-.hero-pack-voce:nth-child(5) { --alza: 2rem; --scala: 0.88; }
-.hero-pack-voce:nth-child(6) { --alza: 0rem; --scala: 0.98; }
+/* disposte ad arco, come un ventaglio: --c è la distanza dal centro della fila (-2,5 … 2,5 con sei buste);
+   le centrali stanno più in alto, le esterne scendono, si aprono verso fuori e rimpiccioliscono un poco */
+.hero-pack { --arco: 1; }
+.hero-pack-voce {
+  --c: calc(var(--i) - 2.5);
+  flex: none;
+  width: calc(var(--pack) * (1 - var(--c) * var(--c) * 0.012 * var(--arco)));
+  margin-bottom: calc((6.25 - var(--c) * var(--c)) * 0.55rem * var(--arco));
+  rotate: calc(var(--c) * 3.5deg * var(--arco));
+  transform-origin: 50% 100%;
+}
 .hero-pack-link { position: relative; display: block; color: var(--carta); text-decoration: none; transition: translate 320ms var(--ease-out); }
 .hero-pack-link img {
   display: block; width: 100%; height: auto;
-  /* la parte bassa è "in acqua": si dissolve nel mare */
-  -webkit-mask-image: linear-gradient(to bottom, #000 74%, rgba(0, 0, 0, 0.35) 90%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 74%, rgba(0, 0, 0, 0.35) 90%, transparent 100%);
   filter: drop-shadow(0 14px 18px rgba(4, 16, 32, 0.55));
   animation: galleggia calc(4.4s + var(--i) * 0.37s) ease-in-out calc(var(--i) * -0.9s) infinite;
 }
@@ -356,18 +356,11 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
   0%, 100% { scale: 1; opacity: 1; }
   50% { scale: 0.86; opacity: 0.7; }
 }
-.hero-pack-nome {
-  position: absolute; left: 50%; bottom: calc(100% + var(--s-2)); translate: -50% 6px;
-  padding: var(--s-1) var(--s-3); border-radius: 999px; white-space: nowrap;
-  background: rgba(8, 30, 58, 0.78); font-size: var(--fs-small); font-weight: 700;
-  opacity: 0; pointer-events: none;
-  transition: opacity 200ms var(--ease-out), translate 200ms var(--ease-out);
-}
-.hero-pack-nome em { font-style: normal; font-weight: 400; color: var(--crema-2); }
-.hero-pack-link:focus-visible .hero-pack-nome { opacity: 1; translate: -50% 0; }
+/* il nome della busta non si vede (lo dice già il pack): resta per lettori di schermo e tastiera */
+.hero-pack-nome { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hero-pack-link:focus-visible { outline: 2px solid var(--oro-chiaro); outline-offset: 6px; border-radius: var(--r-ui); }
 @media (hover: hover) and (pointer: fine) {
   .hero-pack-link:hover { translate: 0 -14px; }
-  .hero-pack-link:hover .hero-pack-nome { opacity: 1; translate: -50% 0; }
 }
 
 /* in basso ora ci sono le buste: l'invito a scorrere resta solo fuori dalla hero */
@@ -833,7 +826,7 @@ html.js.no-scroll-motion .rotta-mask { stroke-dashoffset: 0; }
   .hero-video { object-position: 68% center; }
   /* il testo sta sopra le vele: velo più pieno in alto */
   .hero::before { background: linear-gradient(to bottom, rgba(8, 30, 58, 0.78) 0%, rgba(8, 30, 58, 0.6) 50%, rgba(8, 30, 58, 0) 72%); }
-  .hero-pack { --pack: 34vw; justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-top: var(--s-6); }
+  .hero-pack { --pack: 34vw; --arco: 0.35; justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-top: var(--s-6); }
   .hero-pack::-webkit-scrollbar { display: none; }
   .hero-pack-voce { scroll-snap-align: center; }
   .dove-grid, .distribuzione-grid { grid-template-columns: minmax(0, 1fr); }
