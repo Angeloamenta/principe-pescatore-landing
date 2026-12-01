@@ -322,9 +322,9 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
 /* a tutta larghezza, come un banco: le buste riempiono lo schermo da bordo a bordo,
    le esterne escono un poco dai lati e il fondo della fila è tagliato dal bordo basso */
 .hero-pack {
-  --pack: 16.4vw;
-  position: absolute; left: 0; right: 0; bottom: calc(var(--pack) * -0.16); z-index: 2;   /* sopra il velo e la sfumatura del fondo */
-  display: flex; justify-content: center; align-items: flex-end; gap: 0.4vw;
+  --pack: 14vw;
+  position: absolute; left: 0; right: 0; bottom: calc(var(--pack) * -0.3); z-index: 2;   /* sopra il velo e la sfumatura del fondo */
+  display: flex; justify-content: center; align-items: flex-end; gap: 2vw;
   margin: 0; padding: 0; list-style: none;
 }
 /* disposte ad arco, come un ventaglio: --c è la distanza dal centro della fila (-2,5 … 2,5 con sei buste);
@@ -334,7 +334,7 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
   --c: calc(var(--i) - 2.5);
   flex: none;
   width: var(--pack);
-  margin-bottom: calc((6.25 - var(--c) * var(--c)) * var(--pack) * 0.028 * var(--arco));
+  margin-bottom: calc((6.25 - var(--c) * var(--c)) * var(--pack) * 0.018 * var(--arco));
   rotate: calc(var(--c) * 5deg * var(--arco));
   transform-origin: 50% 100%;
 }
@@ -828,7 +828,7 @@ html.js.no-scroll-motion .rotta-mask { stroke-dashoffset: 0; }
   .hero-video { object-position: 68% center; }
   /* il testo sta sopra le vele: velo più pieno in alto */
   .hero::before { background: linear-gradient(to bottom, rgba(8, 30, 58, 0.78) 0%, rgba(8, 30, 58, 0.6) 50%, rgba(8, 30, 58, 0) 72%); }
-  .hero-pack { --pack: 34vw; --arco: 0.35; justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-top: var(--s-6); }
+  .hero-pack { --pack: 34vw; --arco: 0.35; bottom: calc(var(--pack) * -0.08); justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-top: var(--s-6); }
   .hero-pack::-webkit-scrollbar { display: none; }
   .hero-pack-voce { scroll-snap-align: center; }
   .dove-grid, .distribuzione-grid { grid-template-columns: minmax(0, 1fr); }
