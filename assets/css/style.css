@@ -235,7 +235,7 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
    ========================================================================== */
 .hero {
   position: relative;
-  display: flex; flex-direction: column; justify-content: flex-end;
+  display: flex; flex-direction: column; justify-content: flex-start;   /* testo nel cielo, buste sul mare */
   height: 100vh;
   height: 100svh;
   min-height: 40rem;
@@ -295,8 +295,8 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
   pointer-events: none;
 }
 
-.hero-content { position: relative; padding-block: calc(var(--header-h) + var(--s-5)) clamp(5rem, 14vh, 8.5rem); }
-.hero-logo { width: min(20rem, 62vw); height: auto; margin: 0 0 var(--s-5) -1.2%; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45)); }
+.hero-content { position: relative; padding-block: calc(var(--header-h) + var(--s-5)) var(--s-5); }
+.hero-logo { width: min(16rem, 56vw); height: auto; margin: 0 0 var(--s-5) -1.2%; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45)); }
 .hero-title { margin-bottom: var(--s-4); }
 .hero-title .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .hero-title .line > span { display: block; }
@@ -304,7 +304,7 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
 .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
 
 .hero-pausa {
-  position: absolute; right: var(--gutter); bottom: var(--s-5); z-index: 1;
+  position: absolute; right: var(--gutter); top: calc(var(--header-h) + var(--s-4)); z-index: 2;
   display: inline-flex; align-items: center; gap: var(--s-2);
   min-height: 2.75rem; padding: 0 var(--s-4);
   border: 1px solid rgba(251, 243, 223, 0.45); border-radius: 999px;
@@ -318,6 +318,60 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
 .hero-pausa .icona-play, .hero-pausa[aria-pressed="true"] .icona-pausa { display: none; }
 .hero-pausa[aria-pressed="true"] .icona-play { display: inline; }
 
+/* --- le buste sul mare: una flottiglia che galleggia sotto l'orizzonte del video --- */
+.hero-pack {
+  --pack: clamp(7rem, 12.5vw, 12.5rem);
+  position: absolute; left: 0; right: 0; bottom: clamp(0.5rem, 3vh, 2rem); z-index: 1;
+  display: flex; justify-content: center; align-items: flex-end; gap: clamp(0.75rem, 2vw, 2rem);
+  margin: 0; padding: 0 var(--gutter); list-style: none;
+}
+/* posizioni sfalsate: chi è più in alto è più lontano, quindi più piccolo */
+.hero-pack-voce { --alza: 0rem; --scala: 1; flex: none; width: calc(var(--pack) * var(--scala)); margin-bottom: var(--alza); }
+.hero-pack-voce:nth-child(1) { --alza: 1.6rem; --scala: 0.9; }
+.hero-pack-voce:nth-child(2) { --alza: 0.2rem; }
+.hero-pack-voce:nth-child(3) { --alza: 2.4rem; --scala: 0.86; }
+.hero-pack-voce:nth-child(4) { --alza: 0.6rem; --scala: 0.96; }
+.hero-pack-voce:nth-child(5) { --alza: 2rem; --scala: 0.88; }
+.hero-pack-voce:nth-child(6) { --alza: 0rem; --scala: 0.98; }
+.hero-pack-link { position: relative; display: block; color: var(--carta); text-decoration: none; transition: translate 320ms var(--ease-out); }
+.hero-pack-link img {
+  display: block; width: 100%; height: auto;
+  /* la parte bassa è "in acqua": si dissolve nel mare */
+  -webkit-mask-image: linear-gradient(to bottom, #000 74%, rgba(0, 0, 0, 0.35) 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 74%, rgba(0, 0, 0, 0.35) 90%, transparent 100%);
+  filter: drop-shadow(0 14px 18px rgba(4, 16, 32, 0.55));
+  animation: galleggia calc(4.4s + var(--i) * 0.37s) ease-in-out calc(var(--i) * -0.9s) infinite;
+}
+/* l'ombra sull'acqua, sotto ogni busta */
+.hero-pack-link::after {
+  content: ""; position: absolute; left: 8%; right: 8%; bottom: -4%; height: 14%; z-index: -1;
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(4, 16, 32, 0.55), transparent);
+  animation: ombra-onda calc(4.4s + var(--i) * 0.37s) ease-in-out calc(var(--i) * -0.9s) infinite;
+}
+@keyframes galleggia {
+  0%, 100% { translate: 0 0; rotate: -1.8deg; }
+  50% { translate: 0 -10px; rotate: 1.8deg; }
+}
+@keyframes ombra-onda {
+  0%, 100% { scale: 1; opacity: 1; }
+  50% { scale: 0.86; opacity: 0.7; }
+}
+.hero-pack-nome {
+  position: absolute; left: 50%; bottom: calc(100% + var(--s-2)); translate: -50% 6px;
+  padding: var(--s-1) var(--s-3); border-radius: 999px; white-space: nowrap;
+  background: rgba(8, 30, 58, 0.78); font-size: var(--fs-small); font-weight: 700;
+  opacity: 0; pointer-events: none;
+  transition: opacity 200ms var(--ease-out), translate 200ms var(--ease-out);
+}
+.hero-pack-nome em { font-style: normal; font-weight: 400; color: var(--crema-2); }
+.hero-pack-link:focus-visible .hero-pack-nome { opacity: 1; translate: -50% 0; }
+@media (hover: hover) and (pointer: fine) {
+  .hero-pack-link:hover { translate: 0 -14px; }
+  .hero-pack-link:hover .hero-pack-nome { opacity: 1; translate: -50% 0; }
+}
+
+/* in basso ora ci sono le buste: l'invito a scorrere resta solo fuori dalla hero */
+.hero .scroll-cue { display: none; }
 .scroll-cue {
   z-index: 1;
   position: absolute; left: var(--gutter); bottom: var(--s-5);
@@ -775,6 +829,13 @@ html.js.no-scroll-motion .rotta-mask { stroke-dashoffset: 0; }
    RESPONSIVE
    ========================================================================== */
 @media (max-width: 860px) {
+  /* telefono: il galeone resta in quadro, le buste scorrono in orizzontale */
+  .hero-video { object-position: 68% center; }
+  /* il testo sta sopra le vele: velo più pieno in alto */
+  .hero::before { background: linear-gradient(to bottom, rgba(8, 30, 58, 0.78) 0%, rgba(8, 30, 58, 0.6) 50%, rgba(8, 30, 58, 0) 72%); }
+  .hero-pack { --pack: 34vw; justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-top: var(--s-6); }
+  .hero-pack::-webkit-scrollbar { display: none; }
+  .hero-pack-voce { scroll-snap-align: center; }
   .dove-grid, .distribuzione-grid { grid-template-columns: minmax(0, 1fr); }
   .dove-pack { max-width: 22rem; }
   /* su schermo stretto: titolo e testo prima, poi la busta, poi i tre segni */
@@ -836,6 +897,7 @@ html.js.no-scroll-motion .rotta-mask { stroke-dashoffset: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-pack-link img, .hero-pack-link::after { animation: none; }
   .hero-video, .hero-attesa { transition: none; }
   .video-frame { will-change: auto; }
 }

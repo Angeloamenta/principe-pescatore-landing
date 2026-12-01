@@ -67,7 +67,9 @@ function playHeroIntro() {
   if (reducedMotion) return;
   gsap.timeline({ defaults: { ease: 'expo.out' } })
     .from(SELECTORS.heroLines, { yPercent: 110, duration: 1.1, stagger: 0.08 })
-    .from(SELECTORS.heroFade, { autoAlpha: 0, y: 14, duration: 0.8, stagger: 0.06, ease: 'power2.out' }, '-=0.75');
+    .from(SELECTORS.heroFade, { autoAlpha: 0, y: 14, duration: 0.8, stagger: 0.06, ease: 'power2.out' }, '-=0.75')
+    // le buste emergono dal mare una dopo l'altra (il galleggiare è CSS, sull'immagine)
+    .from('.hero-pack-voce', { y: 90, autoAlpha: 0, duration: 1.3, stagger: 0.09, ease: 'power3.out' }, '-=1');
 }
 
 /* ---------- Hero: il video del mare ----------
@@ -129,7 +131,8 @@ function setupHeroScroll() {
     scrollTrigger: { trigger: SELECTORS.hero, start: 'top top', end: 'bottom top', scrub: true },
   })
     .to('.hero-content', { yPercent: -18, autoAlpha: 0, ease: 'none' }, 0)
-    .to(SELECTORS.heroMedia, { yPercent: 18, scale: 1.06, ease: 'none' }, 0);
+    .to(SELECTORS.heroMedia, { yPercent: 18, scale: 1.06, ease: 'none' }, 0)
+    .to('[data-hero-pack]', { yPercent: 25, ease: 'none' }, 0);
 }
 
 /* ---------- Il viaggio: il video si allarga fino al bordo ---------- */

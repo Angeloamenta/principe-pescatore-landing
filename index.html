@@ -35,18 +35,15 @@
 
 <main id="contenuto">
 
-  <!-- ============ HERO: mare vero in video ============ -->
+  <!-- ============ HERO: il galeone in video, le buste che galleggiano sul mare ============ -->
   <section class="hero" id="top" data-hero aria-labelledby="hero-title">
     <div class="hero-media" data-hero-media>
-      <!-- Il video del mare con il galeone: i file vanno in assets/video/ con questi nomi
-           (vedi README). Finché mancano resta lo sfondo di attesa qui sotto, senza errori. -->
-      <video class="hero-video" data-hero-video autoplay muted loop playsinline preload="auto" aria-hidden="true">
-        <source src="assets/video/mare-galeone.webm" type="video/webm">
+      <!-- il galeone al tramonto (8 s in loop, senza audio); su telefono la versione da 1280 px -->
+      <video class="hero-video" data-hero-video autoplay muted loop playsinline preload="auto" poster="assets/video/mare-galeone-poster.webp" aria-hidden="true">
+        <source src="assets/video/mare-galeone-1280.mp4" type="video/mp4" media="(max-width: 900px)">
         <source src="assets/video/mare-galeone.mp4" type="video/mp4">
       </video>
-      <div class="hero-attesa" aria-hidden="true">
-        <span class="hero-attesa-nota">Qui va il video del mare con il galeone</span>
-      </div>
+      <div class="hero-attesa" aria-hidden="true"></div>
     </div>
 
     <div class="wrap hero-content">
@@ -61,6 +58,17 @@
         <a class="btn btn--chiaro" href="#ricette">Le ricette</a>
       </div>
     </div>
+
+
+    <!-- le sei buste galleggiano sul mare: il prodotto si vede subito; ognuna porta alla sua scheda -->
+    <ul class="hero-pack" data-hero-pack aria-label="La gamma: sei referenze">
+        <li class="hero-pack-voce" style="--i:0"><a class="hero-pack-link" href="#prodotto-salmone-keta"><img src="assets/img/pack/pack-salmone-keta-480.webp" alt="" width="480" height="531" decoding="async" fetchpriority="high"><span class="hero-pack-nome">Salmone Keta <em>fette</em></span></a></li>
+        <li class="hero-pack-voce" style="--i:1"><a class="hero-pack-link" href="#prodotto-pesce-spada"><img src="assets/img/pack/pack-pesce-spada-480.webp" alt="" width="480" height="531" decoding="async" fetchpriority="high"><span class="hero-pack-nome">Pesce spada <em>tranci</em></span></a></li>
+        <li class="hero-pack-voce" style="--i:2"><a class="hero-pack-link" href="#prodotto-nasello"><img src="assets/img/pack/pack-nasello-480.webp" alt="" width="480" height="531" decoding="async" fetchpriority="high"><span class="hero-pack-nome">Nasello atlantico <em>filetti</em></span></a></li>
+        <li class="hero-pack-voce" style="--i:3"><a class="hero-pack-link" href="#prodotto-trota"><img src="assets/img/pack/pack-trota-480.webp" alt="" width="480" height="531" decoding="async" fetchpriority="auto"><span class="hero-pack-nome">Trota iridea salmonata <em>filetti</em></span></a></li>
+        <li class="hero-pack-voce" style="--i:4"><a class="hero-pack-link" href="#prodotto-cozze-sgusciate"><img src="assets/img/pack/pack-cozze-sgusciate-480.webp" alt="" width="480" height="531" decoding="async" fetchpriority="auto"><span class="hero-pack-nome">Cozze cilene <em>sgusciate</em></span></a></li>
+        <li class="hero-pack-voce" style="--i:5"><a class="hero-pack-link" href="#prodotto-cozze-mezzo-guscio"><img src="assets/img/pack/pack-cozze-mezzo-guscio-480.webp" alt="" width="480" height="531" decoding="async" fetchpriority="auto"><span class="hero-pack-nome">Cozze cilene <em>a mezzo guscio</em></span></a></li>
+    </ul>
 
     <button class="hero-pausa" type="button" data-hero-pausa hidden aria-pressed="false">
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="icona-pausa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="icona-play" d="M8 5.5v13l11-6.5z" /></svg>
@@ -214,7 +222,7 @@
       </div>
 
       <ul class="gamma-track" data-gamma-track>
-        <li class="prodotto">
+        <li class="prodotto" id="prodotto-salmone-keta">
           <img class="pack" src="assets/img/pack/pack-salmone-keta-480.webp" srcset="assets/img/pack/pack-salmone-keta-480.webp 480w, assets/img/pack/pack-salmone-keta-900.webp 900w" sizes="(max-width: 860px) 72vw, 19rem" alt="Busta Salmone Keta, fette, 450 g" width="480" height="531" loading="lazy" decoding="async">
           <h3 class="h3">Salmone Keta <span class="prodotto-taglio">fette, congelato</span></h3>
           <dl class="specs">
@@ -223,7 +231,7 @@
           </dl>
           <p>Salmone del Pacifico in fette: alla griglia, in crosta di mandorle o al forno con patate e pomodorini.</p>
         </li>
-        <li class="prodotto">
+        <li class="prodotto" id="prodotto-pesce-spada">
           <img class="pack" src="assets/img/pack/pack-pesce-spada-480.webp" srcset="assets/img/pack/pack-pesce-spada-480.webp 480w, assets/img/pack/pack-pesce-spada-900.webp 900w" sizes="(max-width: 860px) 72vw, 19rem" alt="Busta Pesce spada, tranci, 450 g" width="480" height="531" loading="lazy" decoding="async">
           <h3 class="h3">Pesce spada <span class="prodotto-taglio">tranci, congelato</span></h3>
           <dl class="specs">
@@ -232,7 +240,7 @@
           </dl>
           <p>Tranci già porzionati, perfetti per le ricette mediterranee: in padella con pomodorini e basilico, o alla palermitana.</p>
         </li>
-        <li class="prodotto">
+        <li class="prodotto" id="prodotto-nasello">
           <img class="pack" src="assets/img/pack/pack-nasello-480.webp" srcset="assets/img/pack/pack-nasello-480.webp 480w, assets/img/pack/pack-nasello-900.webp 900w" sizes="(max-width: 860px) 72vw, 19rem" alt="Busta Nasello atlantico, filetti, 1 kg" width="480" height="531" loading="lazy" decoding="async">
           <h3 class="h3">Nasello atlantico <span class="prodotto-taglio">filetti, congelato</span></h3>
           <dl class="specs">
@@ -241,7 +249,7 @@
           </dl>
           <p>Magro e delicato, piace anche ai più piccoli. In molte zone d'Italia lo chiamano merluzzo.</p>
         </li>
-        <li class="prodotto">
+        <li class="prodotto" id="prodotto-trota">
           <img class="pack" src="assets/img/pack/pack-trota-480.webp" srcset="assets/img/pack/pack-trota-480.webp 480w, assets/img/pack/pack-trota-900.webp 900w" sizes="(max-width: 860px) 72vw, 19rem" alt="Busta Trota iridea salmonata, filetti, 400 g, prodotto italiano" width="480" height="531" loading="lazy" decoding="async">
           <h3 class="h3">Trota iridea salmonata <span class="prodotto-taglio">filetti, congelata</span></h3>
           <dl class="specs">
@@ -250,7 +258,7 @@
           </dl>
           <p>Prodotto italiano, filetti pronti da scongelare: in padella in pochi minuti o al forno, con le verdure che hai già in frigo.</p>
         </li>
-        <li class="prodotto">
+        <li class="prodotto" id="prodotto-cozze-sgusciate">
           <img class="pack" src="assets/img/pack/pack-cozze-sgusciate-480.webp" srcset="assets/img/pack/pack-cozze-sgusciate-480.webp 480w, assets/img/pack/pack-cozze-sgusciate-900.webp 900w" sizes="(max-width: 860px) 72vw, 19rem" alt="Busta Cozze cilene sgusciate, cotte, 500 g" width="480" height="531" loading="lazy" decoding="async">
           <h3 class="h3">Cozze cilene <span class="prodotto-taglio">sgusciate, cotte</span></h3>
           <dl class="specs">
@@ -259,7 +267,7 @@
           </dl>
           <p>Già cotte e sgusciate: si scaldano in pochi minuti nel sugo, nel risotto o con il riso e le patate.</p>
         </li>
-        <li class="prodotto">
+        <li class="prodotto" id="prodotto-cozze-mezzo-guscio">
           <img class="pack" src="assets/img/pack/pack-cozze-mezzo-guscio-480.webp" srcset="assets/img/pack/pack-cozze-mezzo-guscio-480.webp 480w, assets/img/pack/pack-cozze-mezzo-guscio-900.webp 900w" sizes="(max-width: 860px) 72vw, 19rem" alt="Busta Cozze cilene a mezzo guscio, cotte, 500 g" width="480" height="531" loading="lazy" decoding="async">
           <h3 class="h3">Cozze cilene <span class="prodotto-taglio">a mezzo guscio, cotte</span></h3>
           <dl class="specs">
