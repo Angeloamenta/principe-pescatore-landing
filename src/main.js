@@ -2,12 +2,12 @@
    Principe Pescatore · Landing v2 — orchestrazione della pagina.
 
    Cosa fa:   smooth scroll (Lenis) agganciato a GSAP ScrollTrigger, ingresso
-              della hero, immersione della camera nel mare, video che si
-              allarga, gamma che scorre in orizzontale, lente sul planisfero.
-   Perché:    tre momenti forti (mare, video, gamma) invece di tante
+              della hero sul video del mare, rotta del Principe, video che si
+              allarga, gamma che scorre in orizzontale.
+   Perché:    tre momenti forti (mare, rotta, gamma) invece di tante
               animazioni tiepide su ogni sezione.
    Assunzioni: la pagina funziona anche senza JS; con prefers-reduced-motion
-              niente smooth scroll, niente pin, mare fermo su un fotogramma.
+              niente smooth scroll, niente pin, video del mare fermo.
    ========================================================================== */
 
 import { gsap } from 'gsap';
@@ -19,17 +19,17 @@ gsap.registerPlugin(ScrollTrigger);
 const SELECTORS = {
   header: '[data-header]',
   hero: '[data-hero]',
-  heroStage: '[data-ocean]',
+  heroMedia: '[data-hero-media]',
+  heroVideo: '[data-hero-video]',
+  heroPause: '[data-hero-pausa]',
+  heroPauseLabel: '[data-hero-pausa-label]',
   heroLines: '.hero-title .line > span',
   heroFade: '[data-hero-fade]',
-  heroDive: '[data-hero-dive]',
   videoStage: '[data-video-stage]',
   videoFrame: '[data-video-frame]',
   gammaSection: '[data-gamma]',
   gammaTrack: '[data-gamma-track]',
   gammaProgress: '[data-gamma-progress]',
-  heroMap: '[data-hero-map]',
-  heroMapInk: '[data-hero-map-ink]',
   rotta: '[data-rotta]',
   rottaMasks: '[data-rotta-mask]',
   rottaPath: '[data-rotta-path]',
@@ -39,7 +39,6 @@ const SELECTORS = {
   pouches: '.pack',
 };
 
-const OCEAN_SCRIPT = 'assets/js/ocean.bundle.js';
 const DESKTOP_QUERY = '(min-width: 861px)';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -71,55 +70,66 @@ function playHeroIntro() {
     .from(SELECTORS.heroFade, { autoAlpha: 0, y: 14, duration: 0.8, stagger: 0.06, ease: 'power2.out' }, '-=0.75');
 }
 
-function loadScript(src) {
-  return new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = src;
-    script.async = true;
-    script.onload = resolve;
-    script.onerror = reject;
-    document.head.appendChild(script);
+/* ---------- Hero: il video del mare ----------
+   Il video compare solo quando parte davvero (evento "playing"): se i file non ci sono
+   ancora, o il browser blocca l'autoplay, resta lo sfondo di attesa senza errori a vista. */
+function setupHeroVideo() {
+  const media = document.querySelector(SELECTORS.heroMedia);
+  const video = document.querySelector(SELECTORS.heroVideo);
+  const pauseButton = document.querySelector(SELECTORS.heroPause);
+  const pauseLabel = document.querySelector(SELECTORS.heroPauseLabel);
+  if (!media || !video) return;
+
+  const setPaused = (paused) => {
+    if (!pauseButton) return;
+    pauseButton.setAttribute('aria-pressed', String(paused));
+    if (pauseLabel) pauseLabel.textContent = paused ? 'Riprendi il video' : 'Ferma il video';
+  };
+
+  video.addEventListener('playing', () => {
+    media.classList.add('is-playing');
+    if (pauseButton) pauseButton.hidden = false;
+    setPaused(false);
   });
-}
+  video.addEventListener('pause', () => setPaused(true));
 
-async function startOcean() {
-  const stage = document.querySelector(SELECTORS.heroStage);
-  if (!stage) return;
+  let pausedByUser = false; // se l'ha fermato chi legge, tornando su non ripartire da solo
+  pauseButton?.addEventListener('click', () => {
+    pausedByUser = !video.paused;
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  });
 
-  try {
-    await loadScript(OCEAN_SCRIPT); // three.js arriva dopo il primo paint
-  } catch (error) {
-    return; // resta il mare statico in CSS
+  if (reducedMotion) {
+    // niente movimento automatico: il primo fotogramma resta fermo, si può avviare a mano
+    video.removeAttribute('autoplay');
+    video.pause();
+    video.addEventListener('loadeddata', () => {
+      media.classList.add('is-playing');
+      if (pauseButton) pauseButton.hidden = false;
+      setPaused(true);
+    }, { once: true });
+    return;
   }
-  const { OceanScene, supportsWebGL } = window.PPOcean || {};
-  if (!OceanScene || !supportsWebGL()) return;
 
-  const ocean = new OceanScene(stage, {
-    reducedMotion,
-    onReady: () => stage.classList.add('is-live'),
-  });
-  await ocean.init();
-
-  if (reducedMotion) return;
-  // immersione: mentre la hero esce, la camera scende a pelo d'acqua
+  // fuori schermo il video si ferma: niente decodifica inutile mentre si legge il resto
   ScrollTrigger.create({
     trigger: SELECTORS.hero,
     start: 'top top',
     end: 'bottom top',
-    scrub: true,
-    onUpdate: (self) => ocean.setDive(self.progress),
+    onLeave: () => video.pause(),
+    onEnterBack: () => { if (!pausedByUser) video.play().catch(() => {}); },
   });
 }
 
-function setupHeroDive() {
+function setupHeroScroll() {
   if (reducedMotion) return;
-  // il testo sale e sfuma, il blu dello "scafo" sale da sotto: si entra in acqua
+  // il testo sale e sfuma, il mare scende più lento: un po' di profondità senza effetti
   gsap.timeline({
     scrollTrigger: { trigger: SELECTORS.hero, start: 'top top', end: 'bottom top', scrub: true },
   })
     .to('.hero-content', { yPercent: -18, autoAlpha: 0, ease: 'none' }, 0)
-    .to(SELECTORS.heroMap, { yPercent: 14, ease: 'none' }, 0) // la carta sale più lenta del testo
-    .fromTo(SELECTORS.heroDive, { autoAlpha: 0 }, { autoAlpha: 1, ease: 'power1.in', duration: 0.55 }, 0.15);
+    .to(SELECTORS.heroMedia, { yPercent: 18, scale: 1.06, ease: 'none' }, 0);
 }
 
 /* ---------- Il viaggio: il video si allarga fino al bordo ---------- */
@@ -280,7 +290,7 @@ function setupPouchTilt() {
  * La busta è alta 285/245 volte la larghezza; il resto della card cambia altezza con la larghezza
  * (i nomi lunghi vanno a capo), quindi misuriamo due volte.
  */
-const PACK_HEIGHT_RATIO = 285 / 245;
+const PACK_HEIGHT_RATIO = 531 / 480; // la busta scontornata, ombra compresa
 const CARD_WIDTH = { min: 220, max: 304 }; // sotto i 220px la busta non si legge più
 const CARD_BOTTOM_GAP = 24;
 function measureCardWidth(section, cards) {
@@ -345,44 +355,14 @@ function setupGammaRail() {
   });
 }
 
-/* ---------- Hero: lente sul planisfero che segue il puntatore (solo mouse) ---------- */
-function setupMapLens() {
-  const hero = document.querySelector(SELECTORS.hero);
-  const map = document.querySelector(SELECTORS.heroMap);
-  const ink = document.querySelector(SELECTORS.heroMapInk);
-  if (!hero || !map || !ink || reducedMotion) return;
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-
-  // la lente arriva in ritardo sul puntatore: si muove come una lente tenuta in mano
-  const lens = { x: 60, y: 25 };
-  const apply = () => {
-    ink.style.setProperty('--mx', `${lens.x.toFixed(2)}%`);
-    ink.style.setProperty('--my', `${lens.y.toFixed(2)}%`);
-  };
-  const moveX = gsap.quickTo(lens, 'x', { duration: 0.9, ease: 'power3.out', onUpdate: apply });
-  const moveY = gsap.quickTo(lens, 'y', { duration: 0.9, ease: 'power3.out', onUpdate: apply });
-
-  hero.addEventListener('pointermove', (event) => {
-    const bounds = map.getBoundingClientRect();
-    moveX(((event.clientX - bounds.left) / bounds.width) * 100);
-    moveY(((event.clientY - bounds.top) / bounds.height) * 100);
-    map.classList.add('is-lens');
-  });
-  hero.addEventListener('pointerleave', () => map.classList.remove('is-lens'));
-}
-
 /* ---------- Avvio ---------- */
 playHeroIntro();
-setupHeroDive();
+setupHeroVideo();
+setupHeroScroll();
 setupRotta();
 setupVideoStage();
 setupGammaRail();
 setupPouchTilt();
-setupMapLens();
-
-// il mare parte quando il browser è libero: il testo della hero è già leggibile
-const idle = window.requestIdleCallback || ((callback) => setTimeout(callback, 200));
-idle(() => startOcean());
 
 // i font cambiano le misure: ricalcoliamo pin e distanze quando sono pronti
 document.fonts?.ready.then(() => ScrollTrigger.refresh());

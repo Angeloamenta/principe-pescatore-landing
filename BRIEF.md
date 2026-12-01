@@ -14,7 +14,7 @@ La landing ora usa gli stessi materiali, presi direttamente dal PDF.
 | `mappa.webp` | planisfero seppia | va usato in `mix-blend-mode: multiply` sulla pergamena |
 | `pack-fronte.jpg` / `-600.webp` | fronte del pack (245 mm) | render del pannello frontale, rifilato |
 
-Il personaggio nel PDF è piccolo: per hero e video servirà il file originale dell'illustratore. Sul galeone uso il mezzobusto del pack scontornato (`principe-timone.webp`): con l'illustrazione a figura intera dell'illustratore lo si mette al timone in piedi.
+Il personaggio nel PDF è piccolo: per il video servirà il file originale dell'illustratore. La scena 3D del galeone è stata tolta il 1/12/2026: nella hero va un video vero di mare con un galeone.
 
 ## Palette (campionata dal pack)
 | Token | Valore | Uso |
@@ -26,15 +26,14 @@ Il personaggio nel PDF è piccolo: per hero e video servirà il file originale d
 | `--nastro` | `#0D2C52` | blu del nastro: CTA, sezioni scure, mare |
 | `--oro-chiaro` | `#E2B85F` | titoli su blu (7,5:1) |
 | `--corallo` | `#E26033` | anello della foto, rotta, dettagli. **Non come testo** (contrasto insufficiente): per testo usare `--corallo-scuro` `#B3401C` su carta |
-| `--orizzonte` | `#E8CC8E` | foschia del mare: deve restare uguale a `HORIZON` in `ocean-scene.js` |
 
 ## Font
-- **Titoli:** **Lilita One** (OFL), un solo peso, tondo e grasso. Usato per tutti i titoli, dalla hero alle schede (`--font-display`, `--font-titolo`).
-- **Testi:** **Figtree** (OFL) variabile, tondo e corsivo: testi, etichette, dati e bottoni (`--font-text`, `--font-cond`). I pesi 400/500/600/700 escono dallo stesso file.
+- **Titoli:** **Young Serif** (OFL), un solo peso, serif morbido d'altri tempi. Usato per tutti i titoli, dalla hero alle schede (`--font-display`, `--font-titolo`).
+- **Testi:** **Nunito** (OFL) variabile, tondo e corsivo: testi, etichette, dati e bottoni (`--font-text`, `--font-cond`). Tutti i pesi escono dallo stesso file.
 - Scelta richiesta da Angelo il 19/11/2026; prima erano Roboto Serif condensato + Fira Sans (vicini al Bernard MT / Frutiger del pack).
 
 ## Struttura
-Header (il logo piccolo compare scorrendo) · Hero: logo, claim del pack, mare WebGL color nastro sotto un cielo di pergamena con il planisfero, il galeone del Principe (logo sulla vela maestra, il Principe al timone) al posto dei pack in acqua (richiesta del 19/11/2026) · Il viaggio: carta nautica di pergamena stesa sul blu, il Principe percorre la rotta, poi il video · Bandierine (alfabeto nautico nei colori del marchio) · Gamma: i 6 pack veri con il nome nel cerchio della foto · Dal freezer alla tavola · Per i buyer: argomenti + manifesto di carico + brand profile · Contatti: biglietto d'imbarco · Footer
+Header (il logo piccolo compare scorrendo) · Hero: logo e claim del pack sopra un video di mare vero con un galeone (richiesta del 1/12/2026, video da fornire) · Il viaggio: carta nautica di pergamena stesa sul blu, il Principe percorre la rotta, poi il video · Bandierine (alfabeto nautico nei colori del marchio) · Gamma: i 6 pack ufficiali con peso e porzioni · Dal freezer alla tavola · Ricette: una per busta, dal PED · Per i buyer: argomenti + manifesto di carico + brand profile · Contatti: biglietto d'imbarco · Footer
 
 ## Placeholder da sostituire
 Testi Lorem · foto prodotto nei cerchi dei pack (nella gamma è `.pack-foto`) · video · PDF brand profile · date e stand Marca · formati e dati logistici · endpoint del form (TODO in `src/main.js`)

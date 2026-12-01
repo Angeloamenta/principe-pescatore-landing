@@ -29,7 +29,7 @@ Principe Pescatore is the everyday frozen-fish line. It stands on price for the 
 
 ## Capabilities and Constraints
 
-- Static site: `index.html`, CSS in `assets/css/style.css`, JS bundled with esbuild from `src/` (GSAP, ScrollTrigger, Lenis, three.js for the hero sea). Bundles must be rebuilt, never hand-edited.
+- Static site: `index.html`, CSS in `assets/css/style.css`, JS bundled with esbuild from `src/` (GSAP, ScrollTrigger, Lenis); the hero uses a real sea video. Bundles must be rebuilt, never hand-edited.
 - The contact form has no endpoint yet (TODO in `src/main.js`).
 - Language: Italian.
 - Undecided / to be supplied by the client: pack weights, cooking times, logistics data (pieces per carton, cartons per pallet, shelf life), product photos, final video, brand profile PDF, company legal details, sales contact, privacy policy.

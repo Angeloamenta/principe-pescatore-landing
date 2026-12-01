@@ -1,36 +1,42 @@
-# Landing Principe Pescatore — v2
+# Landing Il Principe Pescatore — v3
 
 ## Aprire la pagina
-Funziona anche con doppio clic su `index.html` (i bundle sono IIFE, non moduli): logo e Principe del galeone sono dentro `ocean.bundle.js` come data URL, quindi la hero è completa anche da file://.
-Per vedere i pack veri (e avere la console pulita) aprila da un server locale: Live Server in VS Code, oppure `npx serve .`.
+Aprila da un server locale (Live Server in VS Code, oppure `npx serve .`). Online la pubblica Netlify dal repo a ogni push: `netlify.toml` copia solo `index.html`, `assets/` e `_headers`.
 
 ## Struttura
 ```
 index.html
 assets/css/style.css        stile (token in :root)
-assets/js/main.bundle.js    build di src/main.js  (GSAP, ScrollTrigger, Lenis)
-assets/js/ocean.bundle.js   build di src/effects/ocean-scene.js (three.js), caricato in lazy
-assets/fonts/               font self-hosted (OFL): Lilita One per i titoli, Figtree per i testi
-assets/img/                 asset estratti dal PDF del pack (logo, pergamena, mappa, fronte pack, personaggio)
-assets/brand/               logo in SVG e PNG ad alta risoluzione, per la grafica
-src/main.js                 orchestrazione: scroll, pin, form
-src/effects/ocean-scene.js  scena del mare (classe OceanScene: init / update / dispose)
-v1/                         prima versione statica, per confronto
+assets/js/main.bundle.js    build di src/main.js (GSAP, ScrollTrigger, Lenis)
+assets/fonts/               font self-hosted (OFL): Young Serif per i titoli, Nunito per i testi
+assets/img/pack/            i 6 pack ufficiali scontornati, 480 e 900 px di larghezza
+assets/img/ricette/         i piatti ritagliati dalla padella di ogni pack (card delle ricette)
+assets/img/                 logo, pergamena, planisfero, ritratto del Principe per la rotta
+assets/video/               (da aggiungere) il video del mare della hero
+src/main.js                 orchestrazione: hero, rotta, video, gamma
+```
+
+## Il video della hero
+Metti due file in `assets/video/`:
+- `mare-galeone.mp4` (H.264) e `mare-galeone.webm` (VP9), 10–20 secondi, in loop, **senza audio**, 1920×1080 al massimo, sotto i 6 MB.
+- Facoltativo: un fotogramma come `assets/img/hero-mare.jpg` e l'attributo `poster="assets/img/hero-mare.jpg"` sul `<video>`.
+
+Finché i file mancano resta lo sfondo di attesa (blu con il planisfero in filigrana) e la nota "Qui va il video". Il video compare solo quando parte davvero; con "riduci movimento" attivo resta fermo sul primo fotogramma. Il bottone in basso a destra lo ferma e lo fa ripartire.
+
+Per comprimerlo:
+```
+ffmpeg -i originale.mov -an -vf "scale=1920:-2" -c:v libx264 -crf 26 -preset slow -movflags +faststart assets/video/mare-galeone.mp4
+ffmpeg -i originale.mov -an -vf "scale=1920:-2" -c:v libvpx-vp9 -crf 36 -b:v 0 assets/video/mare-galeone.webm
 ```
 
 ## Modificare il JS
 ```
 npm install
-npm run build     # rigenera i due bundle in assets/js
-npm run watch     # solo main.js, durante lo sviluppo
+npm run build     # rigenera assets/js/main.bundle.js
+npm run watch     # durante lo sviluppo
 ```
-Non modificare a mano i file `*.bundle.js`: si modificano i sorgenti in `src/` e si rilancia la build.
+Non modificare a mano `main.bundle.js`: si modifica `src/main.js` e si rilancia la build.
 
-## Regolazioni rapide del mare (`src/effects/ocean-scene.js`)
-- `WAVES`: ripidità e lunghezza delle onde (più ripidità = mare più mosso)
-- `WAVE_TIME_SCALE`: velocità del mare
-- `CAMERA_START.lookY`: alza/abbassa l'orizzonte
-- `src/effects/galleon.js`: il galeone della hero (scafo con fasciame in rilievo, cinte, cannoni, gallerie di poppa, vele con il logo, sartiame, il Principe al timone). `MASTS` definisce alberi e vele, `logo: true` mette il logo sulla vela.
-- Il Principe al timone: l'illustrazione a figura intera (`principe-posa-t.png`, braccia a T) è divisa da `tools/principe-parti.py` in corpo e due braccia (`principe-corpo.webp`, `principe-braccio-sx/dx.webp`) con le loro mappe di profondità (`*-rilievo.png`, più chiaro = più in fuori). In `galleon.js` ogni pezzo diventa un rilievo e le braccia ruotano dalle spalle fino al timone (`ARM_LOWER`, `ARM_FORWARD`, altezza `FIGURE_HEIGHT`).
-- `SHIP_YAW` e `this.ship.userData.layout` in `ocean-scene.js`: rotta, posizione e scala della nave per desktop, tablet e telefono
-- `HORIZON` / `SKY_ZENITH`: devono coincidere con `--orizzonte` / `--cielo-zenit` nel CSS
+## Testi e dati
+- Pesi, porzioni e stato (congelato/cotte) vengono dai pack ufficiali.
+- Le ricette vengono dal PED di dicembre: tempi e dosi sono di esempio, da confermare.
