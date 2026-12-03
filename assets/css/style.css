@@ -319,12 +319,12 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
 .hero-pausa[aria-pressed="true"] .icona-play { display: inline; }
 
 /* --- le buste sul mare: una flottiglia che galleggia sotto l'orizzonte del video --- */
-/* a tutta larghezza, come un banco: le buste riempiono lo schermo da bordo a bordo,
-   le esterne escono un poco dai lati e il fondo della fila è tagliato dal bordo basso */
+/* quasi a tutta larghezza, come un banco: le buste sono intere (niente tagli in basso),
+   abbastanza piccole da lasciare libero il galeone */
 .hero-pack {
-  --pack: 14vw;
-  position: absolute; left: 0; right: 0; bottom: calc(var(--pack) * -0.3); z-index: 2;   /* sopra il velo e la sfumatura del fondo */
-  display: flex; justify-content: center; align-items: flex-end; gap: 2vw;
+  --pack: clamp(6.5rem, 12vw, 15rem);
+  position: absolute; left: 0; right: 0; bottom: clamp(0.75rem, 3vh, 2.25rem); z-index: 2;   /* sopra il velo e la sfumatura del fondo */
+  display: flex; justify-content: center; align-items: flex-end; gap: 3vw;
   margin: 0; padding: 0; list-style: none;
 }
 /* disposte ad arco, come un ventaglio: --c è la distanza dal centro della fila (-2,5 … 2,5 con sei buste);
@@ -828,7 +828,7 @@ html.js.no-scroll-motion .rotta-mask { stroke-dashoffset: 0; }
   .hero-video { object-position: 68% center; }
   /* il testo sta sopra le vele: velo più pieno in alto */
   .hero::before { background: linear-gradient(to bottom, rgba(8, 30, 58, 0.78) 0%, rgba(8, 30, 58, 0.6) 50%, rgba(8, 30, 58, 0) 72%); }
-  .hero-pack { --pack: 34vw; --arco: 0.35; bottom: calc(var(--pack) * -0.08); justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-top: var(--s-6); }
+  .hero-pack { --pack: 34vw; --arco: 0.35; bottom: var(--s-3); gap: var(--s-3); justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-top: var(--s-6); }
   .hero-pack::-webkit-scrollbar { display: none; }
   .hero-pack-voce { scroll-snap-align: center; }
   .dove-grid, .distribuzione-grid { grid-template-columns: minmax(0, 1fr); }
