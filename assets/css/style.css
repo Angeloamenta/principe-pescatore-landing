@@ -236,9 +236,9 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
 .hero {
   position: relative;
   display: flex; flex-direction: column; justify-content: flex-start;   /* testo nel cielo, buste sul mare */
-  height: 100vh;
-  height: 100svh;
-  min-height: 40rem;
+  /* almeno uno schermo; se testo e buste non ci stanno, la hero si allunga invece di sovrapporli */
+  min-height: 100vh;
+  min-height: 100svh;
   overflow: hidden;
   isolation: isolate;
   color: var(--carta);
@@ -299,6 +299,12 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
 .hero-logo { width: min(16rem, 56vw); height: auto; margin: 0 0 var(--s-5) -1.2%; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45)); }
 .hero-title { margin-bottom: var(--s-4); }
 .hero-title .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+/* portatili bassi: testo più compatto, così buste e testo stanno nello schermo senza toccarsi */
+@media (max-height: 820px) and (min-width: 861px) {
+  .hero-content { padding-top: calc(var(--header-h) + var(--s-3)); }
+  .hero-logo { width: min(12rem, 40vw); margin-bottom: var(--s-3); }
+  .hero-title { font-size: clamp(2.5rem, 7svh, 4.25rem); }
+}
 .hero-title .line > span { display: block; }
 .hero .lead { color: rgba(251, 243, 223, 0.92); max-width: 32rem; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
@@ -322,10 +328,13 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
 /* quasi a tutta larghezza, come un banco: le buste sono intere (niente tagli in basso),
    abbastanza piccole da lasciare libero il galeone */
 .hero-pack {
-  --pack: clamp(6.5rem, 12vw, 15rem);
-  position: absolute; left: 0; right: 0; bottom: clamp(0.75rem, 3vh, 2.25rem); z-index: 2;   /* sopra il velo e la sfumatura del fondo */
+  /* larghezza legata anche all'altezza dello schermo: sui portatili bassi le buste si rimpiccioliscono */
+  --pack: clamp(6.5rem, min(12vw, 19svh), 15rem);
+  /* nel flusso, sotto il testo: margin-top auto le spinge in fondo ma non possono mai finire sui bottoni */
+  position: relative; margin-top: auto; padding-bottom: clamp(0.75rem, 3vh, 2.25rem); z-index: 2;   /* sopra il velo e la sfumatura del fondo */
   display: flex; justify-content: center; align-items: flex-end; gap: 3vw;
-  margin: 0; padding: 0; list-style: none;
+  margin-inline: 0; margin-bottom: 0; padding-inline: 0; padding-top: var(--s-5);   /* spazio minimo sotto i bottoni */
+  list-style: none;
 }
 /* disposte ad arco, come un ventaglio: --c è la distanza dal centro della fila (-2,5 … 2,5 con sei buste);
    le centrali stanno più in alto, le esterne scendono, si aprono verso fuori e rimpiccioliscono un poco */
@@ -828,7 +837,7 @@ html.js.no-scroll-motion .rotta-mask { stroke-dashoffset: 0; }
   .hero-video { object-position: 68% center; }
   /* il testo sta sopra le vele: velo più pieno in alto */
   .hero::before { background: linear-gradient(to bottom, rgba(8, 30, 58, 0.78) 0%, rgba(8, 30, 58, 0.6) 50%, rgba(8, 30, 58, 0) 72%); }
-  .hero-pack { --pack: 34vw; --arco: 0.35; bottom: var(--s-3); gap: var(--s-3); justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-top: var(--s-6); }
+  .hero-pack { --pack: 34vw; --arco: 0.35; padding-bottom: var(--s-3); gap: var(--s-3); justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-top: var(--s-6); }
   .hero-pack::-webkit-scrollbar { display: none; }
   .hero-pack-voce { scroll-snap-align: center; }
   .dove-grid, .distribuzione-grid { grid-template-columns: minmax(0, 1fr); }
