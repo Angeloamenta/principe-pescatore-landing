@@ -383,7 +383,10 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
 /* ==========================================================================
    IL VIAGGIO — la carta nautica stesa sul blu
    ========================================================================== */
-.viaggio { overflow: hidden; }
+.viaggio { overflow: hidden; padding-top: calc(var(--hero-sporgenza) + var(--s-5)); }
+/* quanto le buste della hero sporgono nella sezione del viaggio (vedi margin-bottom di .hero-pack) */
+:root { --hero-sporgenza: calc(clamp(8rem, min(15.5vw, 27svh), 19rem) * 0.3); }
+@media (max-width: 860px) { :root { --hero-sporgenza: calc(40vw * 0.22); } }
 .rotta { padding-top: var(--section-y); padding-bottom: var(--s-7); }
 .rotta.is-pinned {
   min-height: 100vh;

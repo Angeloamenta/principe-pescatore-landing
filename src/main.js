@@ -119,13 +119,14 @@ function setupHeroVideo() {
 
 function setupHeroScroll() {
   if (reducedMotion) return;
-  // il testo sale e sfuma, il mare scende più lento: un po' di profondità senza effetti
+  // il testo sale e sfuma, il mare scende più lento: un po' di profondità senza effetti.
+  // Si muove il video dentro il suo contenitore (che taglia): così il mare non scivola sulla sezione sotto.
+  // Le buste restano ferme: sporgono di poco nella sezione sotto, che ha lo spazio per accoglierle.
   gsap.timeline({
     scrollTrigger: { trigger: SELECTORS.hero, start: 'top top', end: 'bottom top', scrub: true },
   })
     .to('.hero-content', { yPercent: -18, autoAlpha: 0, ease: 'none' }, 0)
-    .to(SELECTORS.heroMedia, { yPercent: 18, scale: 1.06, ease: 'none' }, 0)
-    .to('[data-hero-pack]', { yPercent: 25, ease: 'none' }, 0);
+    .to([SELECTORS.heroVideo, '.hero-attesa'], { yPercent: 12, scale: 1.06, ease: 'none' }, 0);
 }
 
 /* ---------- Il viaggio: la rotta si disegna, il Principe la percorre, a ogni tappa appare il prodotto ---------- */
