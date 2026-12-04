@@ -235,7 +235,7 @@
 
   <div class="rotta-divisore" aria-hidden="true">
     <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0,24 C180,6 360,42 540,24 C620,16 660,16 720,24 C780,32 820,32 900,24 C1080,6 1260,42 1440,24" vector-effect="non-scaling-stroke" /></svg>
-    <span class="rotta-divisore-tappa"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></span>
+    <span class="rotta-divisore-tappa"><img src="assets/img/principe.webp" alt="" width="277" height="320" loading="lazy" decoding="async"></span>
   </div>
 
   <!-- ============ DAL FREEZER ALLA TAVOLA: la busta, la padella, il piatto, sulla stessa rotta ============ -->
@@ -273,7 +273,7 @@
 
   <div class="rotta-divisore" aria-hidden="true">
     <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0,24 C180,6 360,42 540,24 C620,16 660,16 720,24 C780,32 820,32 900,24 C1080,6 1260,42 1440,24" vector-effect="non-scaling-stroke" /></svg>
-    <span class="rotta-divisore-tappa"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></span>
+    <span class="rotta-divisore-tappa"><img src="assets/img/principe.webp" alt="" width="277" height="320" loading="lazy" decoding="async"></span>
   </div>
 
   <!-- ============ RICETTE: le schede come i post "salva cena" del piano editoriale (di esempio, da confermare) ============ -->
@@ -429,19 +429,24 @@
           </div>
         </li>
       </ul>
-      <p class="ricette-nota">Ricette e foto dal piano editoriale di dicembre, in attesa di approvazione: passaggi e tempi da confermare.</p>
     </div>
   </section>
 
   <!-- ============ COME RICONOSCERLO: la busta vera con i quattro segni ============ -->
   <section class="riconoscerlo section--nastro" id="riconoscerlo" aria-labelledby="riconoscerlo-title">
     <div class="wrap">
-      <div class="riconoscerlo-head">
-        <h2 class="h2" id="riconoscerlo-title">Come riconoscerlo</h2>
-        <p>Nel banco surgelati, vicino al pesce, le buste color pergamena si vedono da lontano. Questi sono i quattro segni per non sbagliare.</p>
-      </div>
       <div class="riconoscerlo-grid">
-        <ol class="segni segni--sx">
+        <div class="riconoscerlo-busta" role="img" aria-label="Il fronte della busta del Nasello atlantico, con i quattro segni per riconoscerla numerati da 1 a 4">
+          <img class="pack" src="assets/img/pack/pack-nasello-900.webp" alt="" width="900" height="996" loading="lazy" decoding="async">
+          <span class="segno" style="--x: 15%; --y: 19%" aria-hidden="true">1</span>
+          <span class="segno" style="--x: 8%; --y: 62%" aria-hidden="true">2</span>
+          <span class="segno" style="--x: 30%; --y: 44%" aria-hidden="true">3</span>
+          <span class="segno" style="--x: 70%; --y: 66%" aria-hidden="true">4</span>
+        </div>
+        <div class="riconoscerlo-copy">
+          <h2 class="h2" id="riconoscerlo-title">Come riconoscerlo</h2>
+          <p class="riconoscerlo-lead">Nel banco surgelati, vicino al pesce, le buste color pergamena si vedono da lontano. Questi sono i quattro segni per non sbagliare.</p>
+          <ol class="segni">
           <li class="segno-voce" style="--n:1">
             <span class="segni-n" aria-hidden="true">1</span>
             <div><h3 class="h4">Il Principe sul nastro blu</h3><p>In alto, il Principe con il pesce in spalla e il nome scritto in oro su un nastro blu notte.</p></div>
@@ -450,15 +455,6 @@
             <span class="segni-n" aria-hidden="true">2</span>
             <div><h3 class="h4">La pergamena con la cima</h3><p>Lo sfondo color carta antica con la mappa dei mari, e una corda che corre lungo il bordo sinistro.</p></div>
           </li>
-        </ol>
-        <div class="riconoscerlo-busta" role="img" aria-label="Il fronte della busta del Nasello atlantico, con i quattro segni per riconoscerla numerati da 1 a 4">
-          <img class="pack" src="assets/img/pack/pack-nasello-900.webp" alt="" width="900" height="996" loading="lazy" decoding="async">
-          <span class="segno" style="--x: 15%; --y: 19%" aria-hidden="true">1</span>
-          <span class="segno" style="--x: 8%; --y: 62%" aria-hidden="true">2</span>
-          <span class="segno" style="--x: 30%; --y: 44%" aria-hidden="true">3</span>
-          <span class="segno" style="--x: 70%; --y: 66%" aria-hidden="true">4</span>
-        </div>
-        <ol class="segni segni--dx">
           <li class="segno-voce" style="--n:3">
             <span class="segni-n" aria-hidden="true">3</span>
             <div><h3 class="h4">Il nome del pesce in grande</h3><p>Nome, taglio e la scritta «congelato» stanno a sinistra, in lettere scure ben leggibili.</p></div>
@@ -467,7 +463,8 @@
             <span class="segni-n" aria-hidden="true">4</span>
             <div><h3 class="h4">La padella con il piatto pronto</h3><p>Mostra il pesce già cucinato, con gli ingredienti della ricetta: si capisce subito cosa portare in tavola.</p></div>
           </li>
-        </ol>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
@@ -478,7 +475,7 @@
 <footer class="site-footer">
   <div class="rotta-divisore rotta-divisore--scuro" aria-hidden="true">
     <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0,24 C180,6 360,42 540,24 C620,16 660,16 720,24 C780,32 820,32 900,24 C1080,6 1260,42 1440,24" vector-effect="non-scaling-stroke" /></svg>
-    <span class="rotta-divisore-tappa"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></span>
+    <span class="rotta-divisore-tappa"><img src="assets/img/principe.webp" alt="" width="277" height="320" loading="lazy" decoding="async"></span>
   </div>
   <div class="wrap footer-grid">
     <div class="footer-marchio">
@@ -510,13 +507,7 @@
       <!-- SOSTITUIRE href con il PDF definitivo -->
       <a class="btn btn--oro btn--sm" href="#" download>Scarica il brand profile (PDF)</a>
     </div>
-    <div class="footer-col footer-fiera">
-      <h2 class="footer-titolo">A Marca Bologna 2027</h2>
-      <p>Il 13 e 14 gennaio 2027 a BolognaFiere: ci trovi al padiglione 00, stand 00.</p>
-      <img class="footer-principe" src="assets/img/principe.webp" alt="" width="277" height="320" loading="lazy">
-    </div>
   </div>
-  <p class="footer-wordmark" aria-hidden="true">Porta il mare sulla tua tavola</p>
   <div class="footer-base">
     <div class="wrap footer-base-inner">
       <p>Ragione sociale S.r.l., Via Indirizzo 00, 00000 Città (XX), P. IVA 00000000000</p>

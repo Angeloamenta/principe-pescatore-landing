@@ -30,11 +30,11 @@ ffmpeg -i originale.mp4 -an -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv42
 Sul mare galleggiano le sei buste (`.hero-pack`): emergono all'apertura (GSAP), poi ondeggiano in CSS; ognuna porta alla sua scheda (`#prodotto-...`). Con "riduci movimento" stanno ferme.
 
 ## Sezioni
-Hero (video e buste) · Il viaggio del Principe (carta inquadrata sui mari della rotta, da ovest a est: Cile, Atlantico, Italia, Oceano Indiano, Pacifico del Nord) · La gamma (buste sulla cima, nome sul nastro) · Dal freezer alla tavola (busta, padella, piatto sulla rotta tratteggiata) · Ricette (schede pergamena e nastro blu, come i post del PED) · Come riconoscerlo (busta con quattro segni) · Footer esteso (pagine, distribuzione, Marca Bologna).
-Tra le sezioni chiare il divisore è un tratto della rotta corallo (`.rotta-divisore`). Nessuna sezione compare con lo scroll: le sole animazioni sono l'ingresso della hero, le buste che galleggiano e la rotta.
+Hero (video e buste) · Il viaggio del Principe (carta inquadrata sui mari della rotta, da ovest a est: Cile, Atlantico, Italia, Oceano Indiano, Pacifico del Nord) · La gamma (buste col nome sul nastro) · Dal freezer alla tavola (busta, padella e piatto nei cerchi, sulla rotta tratteggiata) · Ricette (schede pergamena e nastro blu, come i post del PED) · Come riconoscerlo (busta a sinistra, quattro segni a destra) · Footer esteso (marchio, pagine, distribuzione). I riferimenti a Marca Bologna sono tolti per ora.
+Tra le sezioni chiare il divisore è un tratto della rotta corallo da bordo a bordo, con il Principe al centro (`.rotta-divisore`). Nessuna sezione compare con lo scroll: le sole animazioni sono l'ingresso della hero, le buste che galleggiano e la rotta.
 
 ## Backup
-- Prima della revisione del 4 dicembre: branch `backup/prima-revisione-4dic`.
+- Prima della revisione del 4 dicembre: branch `backup/prima-revisione-4dic`; prima delle correzioni successive: `backup/revisione-4dic-v1`.
 - Prima del video con le buste: branch `backup/prima-del-video-galeone`, online su `/home-2`.
 
 ## Modificare il JS
