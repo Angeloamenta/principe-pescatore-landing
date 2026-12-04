@@ -2,10 +2,10 @@
    Principe Pescatore · Landing v2 — orchestrazione della pagina.
 
    Cosa fa:   smooth scroll (Lenis) agganciato a GSAP ScrollTrigger, ingresso
-              della hero sul video del mare, rotta del Principe, video che si
-              allarga, gamma che scorre in orizzontale.
-   Perché:    tre momenti forti (mare, rotta, gamma) invece di tante
-              animazioni tiepide su ogni sezione.
+              della hero sul video del mare, rotta del Principe da ovest a est,
+              buste che seguono il puntatore.
+   Perché:    due momenti forti (il mare con le buste, la rotta) invece di tante
+              animazioni tiepide: nessuna sezione compare con lo scroll.
    Assunzioni: la pagina funziona anche senza JS; con prefers-reduced-motion
               niente smooth scroll, niente pin, video del mare fermo.
    ========================================================================== */
@@ -25,11 +25,6 @@ const SELECTORS = {
   heroPauseLabel: '[data-hero-pausa-label]',
   heroLines: '.hero-title .line > span',
   heroFade: '[data-hero-fade]',
-  videoStage: '[data-video-stage]',
-  videoFrame: '[data-video-frame]',
-  gammaSection: '[data-gamma]',
-  gammaTrack: '[data-gamma-track]',
-  gammaProgress: '[data-gamma-progress]',
   rotta: '[data-rotta]',
   rottaMasks: '[data-rotta-mask]',
   rottaPath: '[data-rotta-path]',
@@ -38,8 +33,6 @@ const SELECTORS = {
   tappe: '[data-tappe] [data-tappa]',
   pouches: '.pack',
 };
-
-const DESKTOP_QUERY = '(min-width: 861px)';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
@@ -135,23 +128,6 @@ function setupHeroScroll() {
     .to('[data-hero-pack]', { yPercent: 25, ease: 'none' }, 0);
 }
 
-/* ---------- Il viaggio: il video si allarga fino al bordo ---------- */
-function setupVideoStage() {
-  const stage = document.querySelector(SELECTORS.videoStage);
-  const frame = document.querySelector(SELECTORS.videoFrame);
-  if (!stage || !frame || reducedMotion) return;
-
-  gsap.fromTo(frame,
-    { scale: 0.72, borderRadius: 28 },
-    {
-      scale: 1,
-      borderRadius: 0,
-      ease: 'none',
-      scrollTrigger: { trigger: stage, start: 'top 85%', end: 'top 10%', scrub: true },
-    }
-  );
-}
-
 /* ---------- Il viaggio: la rotta si disegna, il Principe la percorre, a ogni tappa appare il prodotto ---------- */
 /** dove la rotta tocca ogni segnaposto, come frazione della lunghezza: misurato sul path, in ordine */
 function measureStops(path, pins) {
@@ -162,7 +138,7 @@ function measureStops(path, pins) {
   for (const pin of pins) {
     const { e: x, f: y } = pin.transform.baseVal.consolidate().matrix;
     let best = { distance: Infinity, length: from };
-    // si cerca solo dopo la tappa precedente: la quinta (Italia) coincide con il porto di partenza
+    // si cerca solo dopo la tappa precedente, così l'ordine delle tappe segue la rotta
     for (let i = 0; i <= SAMPLES; i++) {
       const length = from + ((total - from) * i) / SAMPLES;
       const point = path.getPointAtLength(length);
@@ -187,7 +163,7 @@ function setupRotta() {
   const stops = measureStops(path, pins);
   const totalLength = path.getTotalLength();
 
-  // la rotta ha due tratti (prima e dopo la traversata del Pacifico): ognuno si rivela solo quando tocca a lui
+  // la rotta si rivela tratto per tratto (ora è uno solo, ma il codice regge anche più tratti)
   const segmentLengths = masks.map((mask) => mask.getTotalLength());
   const revealRoute = (progress) => {
     let travelled = progress * totalLength;
@@ -214,10 +190,9 @@ function setupRotta() {
     }
   };
 
-  // il Principe: posizione sul path; vicino ai bordi della carta (traversata del Pacifico) sfuma e riappare
+  // il Principe: posizione sul path, con un'inclinazione che segue la rotta
   const BOAT_END = 0.985;     // si ferma un attimo prima del segnaposto 5, che resta leggibile
   const MAX_TILT_DEG = 6;     // il ritratto dondola appena, come su una barca
-  const EDGE_FADE = 90;       // unità della carta (larga 1800)
   const placeBoat = (progress) => {
     const along = Math.min(progress, 1) * BOAT_END * totalLength;
     const point = path.getPointAtLength(along);
@@ -225,8 +200,6 @@ function setupRotta() {
     const slopeDeg = (Math.atan2(ahead.y - point.y, ahead.x - point.x) * 180) / Math.PI;
     const tilt = gsap.utils.clamp(-MAX_TILT_DEG, MAX_TILT_DEG, slopeDeg * 0.5);
     barca.setAttribute('transform', `translate(${point.x.toFixed(1)} ${point.y.toFixed(1)}) rotate(${tilt.toFixed(1)})`);
-    const edgeDistance = Math.min(point.x, 1800 - point.x);
-    barca.style.opacity = String(gsap.utils.clamp(0, 1, (edgeDistance - 30) / EDGE_FADE));
   };
 
   if (reducedMotion) {
@@ -287,84 +260,11 @@ function setupPouchTilt() {
   });
 }
 
-/* ---------- Gamma: scorrimento orizzontale bloccato (solo desktop) ---------- */
-/**
- * Nel pin la gamma occupa una schermata: le card devono starci intere (busta, nome, dati, testo).
- * La busta è alta 285/245 volte la larghezza; il resto della card cambia altezza con la larghezza
- * (i nomi lunghi vanno a capo), quindi misuriamo due volte.
- */
-const PACK_HEIGHT_RATIO = 531 / 480; // la busta scontornata, ombra compresa
-const CARD_WIDTH = { min: 220, max: 304 }; // sotto i 220px la busta non si legge più
-const CARD_BOTTOM_GAP = 24;
-function measureCardWidth(section, cards) {
-  const sectionTop = section.getBoundingClientRect().top;
-  const cardTop = cards[0].getBoundingClientRect().top - sectionTop;
-  const tallestText = Math.max(...cards.map((card) => card.offsetHeight - card.querySelector('.pack').offsetHeight));
-  return (window.innerHeight - CARD_BOTTOM_GAP - cardTop - tallestText) / PACK_HEIGHT_RATIO;
-}
-function fitGammaCards(section, track) {
-  const cards = gsap.utils.toArray('.prodotto', track);
-  if (!cards.length) return;
-  section.classList.remove('is-compact');
-  for (let pass = 0; pass < 3; pass++) {
-    const width = measureCardWidth(section, cards);
-    // se anche alla larghezza minima non ci sta, togliamo la descrizione e riproviamo
-    if (width < CARD_WIDTH.min && !section.classList.contains('is-compact')) {
-      section.classList.add('is-compact');
-      continue;
-    }
-    section.style.setProperty('--card-w', `${Math.floor(gsap.utils.clamp(CARD_WIDTH.min, CARD_WIDTH.max, width))}px`);
-  }
-}
-
-function setupGammaRail() {
-  const section = document.querySelector(SELECTORS.gammaSection);
-  const track = document.querySelector(SELECTORS.gammaTrack);
-  const progressBar = document.querySelector(SELECTORS.gammaProgress);
-  if (!section || !track || reducedMotion) return;
-
-  const media = gsap.matchMedia();
-  media.add(DESKTOP_QUERY, () => {
-    const distance = () => track.scrollWidth - track.clientWidth;
-    section.classList.add('is-pinned');
-    // misuriamo prima di ogni ricalcolo di ScrollTrigger (resize, font caricati): la distanza dipende dalle card
-    const fit = () => fitGammaCards(section, track);
-    fit();
-    ScrollTrigger.addEventListener('refreshInit', fit);
-
-    const tween = gsap.to(track, {
-      x: () => -distance(),
-      ease: 'none',
-      scrollTrigger: {
-        trigger: section,
-        start: 'top top',
-        end: () => `+=${distance()}`,
-        pin: true,
-        scrub: 0.6,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => progressBar && gsap.set(progressBar, { scaleX: self.progress }),
-      },
-    });
-
-    return () => {
-      ScrollTrigger.removeEventListener('refreshInit', fit);
-      section.style.removeProperty('--card-w');
-      section.classList.remove('is-compact');
-      tween.scrollTrigger?.kill();
-      tween.kill();
-      gsap.set(track, { clearProps: 'transform' });
-      section.classList.remove('is-pinned');
-    };
-  });
-}
-
 /* ---------- Avvio ---------- */
 playHeroIntro();
 setupHeroVideo();
 setupHeroScroll();
 setupRotta();
-setupVideoStage();
-setupGammaRail();
 setupPouchTilt();
 
 // i font cambiano le misure: ricalcoliamo pin e distanze quando sono pronti

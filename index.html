@@ -29,7 +29,7 @@
         <li><a href="#ricette">Ricette</a></li>
       </ul>
     </nav>
-    <a class="btn btn--primary btn--sm" href="#dove">Dove trovarlo</a>
+    <a class="btn btn--primary btn--sm" href="#riconoscerlo">Come riconoscerlo</a>
   </div>
 </header>
 
@@ -81,49 +81,41 @@
     </a>
   </section>
 
-  <!-- ============ IL VIAGGIO DEL PRINCIPE: carta nautica ============ -->
+  <!-- ============ IL VIAGGIO DEL PRINCIPE: carta nautica, da ovest a est ============ -->
   <section class="section--nastro viaggio" id="viaggio" aria-labelledby="viaggio-title">
     <div class="rotta" data-rotta>
       <div class="wrap section-head section-head--split">
         <h2 class="h2" id="viaggio-title">Il viaggio del Principe</h2>
-        <p>Il Principe parte dall'Italia e fa il giro del mondo: in ogni mare prende un pesce della gamma. Scorri e seguilo lungo la rotta.</p>
+        <p>Il Principe attraversa la carta da ovest a est, dal Cile al Pacifico del Nord, e in ogni mare prende un pesce della gamma.</p>
       </div>
 
       <div class="wrap rotta-layout">
         <div class="rotta-chart">
-          <!-- il planisfero della hero; la rotta si traccia con lo scroll e il Principe la percorre.
-               Il Pacifico si attraversa uscendo dal bordo sinistro e rientrando da destra (due tratti). -->
-          <svg class="carta" viewBox="0 0 1800 929" role="img" aria-labelledby="carta-title">
-            <title id="carta-title">Planisfero con la rotta del Principe: Atlantico del Sud, Cile, Pacifico del Nord, Oceano Indiano e ritorno in Italia</title>
+          <!-- la carta è inquadrata sui mari della rotta (viewBox ritagliato sul planisfero 1800×929):
+               meno oceano vuoto, terre più grandi. La rotta è un solo tratto, da sinistra a destra. -->
+          <svg class="carta" viewBox="330 40 1430 800" role="img" aria-labelledby="carta-title">
+            <title id="carta-title">Carta nautica con la rotta del Principe: Cile, Atlantico, Italia, Oceano Indiano, Pacifico del Nord</title>
             <defs>
               <mask id="rotta-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="1800" height="929">
-                <!-- un tratto per maschera: il tratteggio di rivelazione ripartirebbe a ogni sottotratto e i due si disegnerebbero insieme -->
-                <path class="rotta-mask" data-rotta-mask d="M895,232 C891,234 882,243 872,246 C862,249 849,250 838,252 C827,254 817,255 806,258 C795,261 784,263 774,270 C764,277 757,282 746,302 C735,322 710,354 708,390 C706,426 738,478 735,520 C732,562 714,608 690,640 C666,672 614,687 592,712 C570,737 570,774 555,790 C540,806 518,811 500,808 C482,805 462,790 448,770 C434,750 436,710 415,690 C394,670 361,664 320,650 C279,636 217,622 170,605 C123,588 58,558 36,548" pathLength="1" />
-                <path class="rotta-mask" data-rotta-mask d="M1782,520 C1780,497 1778,423 1768,380 C1758,337 1742,293 1725,262 C1708,231 1688,196 1668,196 C1648,196 1627,237 1606,262 C1585,287 1561,317 1540,345 C1519,373 1503,411 1478,432 C1453,453 1426,462 1388,470 C1350,478 1290,487 1252,480 C1214,473 1183,442 1160,428 C1137,414 1128,410 1112,395 C1096,380 1075,356 1062,338 C1049,320 1044,297 1032,284 C1020,271 1005,268 990,262 C975,256 955,252 940,248 C925,244 908,238 902,236" pathLength="1" />
+                <path class="rotta-mask" data-rotta-mask d="M415,690 C419,702 426,740 440,760 C454,780 481,803 500,808 C519,813 540,806 555,790 C570,774 574,735 592,712 C610,689 638,675 660,650 C682,625 713,598 722,560 C731,522 708,460 712,420 C716,380 735,345 746,320 C757,295 765,283 780,272 C795,261 818,258 838,252 C858,246 882,236 902,236 C922,236 942,246 960,252 C978,258 997,264 1010,272 C1023,280 1031,289 1040,300 C1049,311 1050,322 1062,338 C1074,354 1094,378 1112,395 C1130,412 1147,426 1170,440 C1193,454 1224,474 1252,480 C1280,486 1312,482 1340,478 C1368,474 1397,465 1420,455 C1443,445 1460,438 1478,420 C1496,402 1511,374 1530,350 C1549,326 1567,301 1590,275 C1613,249 1655,209 1668,196" pathLength="1" />
               </mask>
               <clipPath id="principe-clip"><circle cx="0" cy="-48" r="34" /></clipPath>
             </defs>
 
             <image class="carta-mappa" href="assets/img/mappa.webp" width="1800" height="929" />
 
-            <path class="rotta-guida" d="M895,232 C891,234 882,243 872,246 C862,249 849,250 838,252 C827,254 817,255 806,258 C795,261 784,263 774,270 C764,277 757,282 746,302 C735,322 710,354 708,390 C706,426 738,478 735,520 C732,562 714,608 690,640 C666,672 614,687 592,712 C570,737 570,774 555,790 C540,806 518,811 500,808 C482,805 462,790 448,770 C434,750 436,710 415,690 C394,670 361,664 320,650 C279,636 217,622 170,605 C123,588 58,558 36,548 M1782,520 C1780,497 1778,423 1768,380 C1758,337 1742,293 1725,262 C1708,231 1688,196 1668,196 C1648,196 1627,237 1606,262 C1585,287 1561,317 1540,345 C1519,373 1503,411 1478,432 C1453,453 1426,462 1388,470 C1350,478 1290,487 1252,480 C1214,473 1183,442 1160,428 C1137,414 1128,410 1112,395 C1096,380 1075,356 1062,338 C1049,320 1044,297 1032,284 C1020,271 1005,268 990,262 C975,256 955,252 940,248 C925,244 908,238 902,236" />
-            <path class="rotta-linea" data-rotta-path mask="url(#rotta-reveal)" d="M895,232 C891,234 882,243 872,246 C862,249 849,250 838,252 C827,254 817,255 806,258 C795,261 784,263 774,270 C764,277 757,282 746,302 C735,322 710,354 708,390 C706,426 738,478 735,520 C732,562 714,608 690,640 C666,672 614,687 592,712 C570,737 570,774 555,790 C540,806 518,811 500,808 C482,805 462,790 448,770 C434,750 436,710 415,690 C394,670 361,664 320,650 C279,636 217,622 170,605 C123,588 58,558 36,548 M1782,520 C1780,497 1778,423 1768,380 C1758,337 1742,293 1725,262 C1708,231 1688,196 1668,196 C1648,196 1627,237 1606,262 C1585,287 1561,317 1540,345 C1519,373 1503,411 1478,432 C1453,453 1426,462 1388,470 C1350,478 1290,487 1252,480 C1214,473 1183,442 1160,428 C1137,414 1128,410 1112,395 C1096,380 1075,356 1062,338 C1049,320 1044,297 1032,284 C1020,271 1005,268 990,262 C975,256 955,252 940,248 C925,244 908,238 902,236" />
+            <path class="rotta-guida" d="M415,690 C419,702 426,740 440,760 C454,780 481,803 500,808 C519,813 540,806 555,790 C570,774 574,735 592,712 C610,689 638,675 660,650 C682,625 713,598 722,560 C731,522 708,460 712,420 C716,380 735,345 746,320 C757,295 765,283 780,272 C795,261 818,258 838,252 C858,246 882,236 902,236 C922,236 942,246 960,252 C978,258 997,264 1010,272 C1023,280 1031,289 1040,300 C1049,311 1050,322 1062,338 C1074,354 1094,378 1112,395 C1130,412 1147,426 1170,440 C1193,454 1224,474 1252,480 C1280,486 1312,482 1340,478 C1368,474 1397,465 1420,455 C1443,445 1460,438 1478,420 C1496,402 1511,374 1530,350 C1549,326 1567,301 1590,275 C1613,249 1655,209 1668,196" />
+            <path class="rotta-linea" data-rotta-path mask="url(#rotta-reveal)" d="M415,690 C419,702 426,740 440,760 C454,780 481,803 500,808 C519,813 540,806 555,790 C570,774 574,735 592,712 C610,689 638,675 660,650 C682,625 713,598 722,560 C731,522 708,460 712,420 C716,380 735,345 746,320 C757,295 765,283 780,272 C795,261 818,258 838,252 C858,246 882,236 902,236 C922,236 942,246 960,252 C978,258 997,264 1010,272 C1023,280 1031,289 1040,300 C1049,311 1050,322 1062,338 C1074,354 1094,378 1112,395 C1130,412 1147,426 1170,440 C1193,454 1224,474 1252,480 C1280,486 1312,482 1340,478 C1368,474 1397,465 1420,455 C1443,445 1460,438 1478,420 C1496,402 1511,374 1530,350 C1549,326 1567,301 1590,275 C1613,249 1655,209 1668,196" />
 
-            <!-- il Pacifico continua dall'altra parte della carta: frecce sui due bordi -->
-            <g class="carta-bordo-rotta">
-              <path d="M58,520 l-26,24 l34,10" />
-              <path d="M1768,548 l14,-28 l18,26" />
-            </g>
-
-            <!-- partenza e arrivo in Italia (ancora) e tappe numerate nell'ordine del viaggio -->
-          <g class="carta-tappa" data-tappa-pin="0" transform="translate(592 712)"><circle r="30" /><text dy="12">1</text></g>
-          <g class="carta-tappa" data-tappa-pin="1" transform="translate(415 690)"><circle r="30" /><text dy="12">2</text></g>
-          <g class="carta-tappa" data-tappa-pin="2" transform="translate(1668 196)"><circle r="30" /><text dy="12">3</text></g>
-          <g class="carta-tappa" data-tappa-pin="3" transform="translate(1252 480)"><circle r="30" /><text dy="12">4</text></g>
-          <g class="carta-tappa carta-casa" data-tappa-pin="4" transform="translate(902 236)" aria-label="Partenza e arrivo: Italia"><circle r="30" /><path class="carta-ancora" d="M0,-17 a5,5 0 1,1 0.01,0 M0,-12 V15 M-9,-5 H9 M-15,5 C-14,13 -7,17 0,17 C7,17 14,13 15,5" /></g>
+            <!-- le tappe numerate nell'ordine del viaggio -->
+            <g class="carta-tappa" data-tappa-pin="0" transform="translate(415 690)"><circle r="30" /><text dy="12">1</text></g>
+            <g class="carta-tappa" data-tappa-pin="1" transform="translate(592 712)"><circle r="30" /><text dy="12">2</text></g>
+            <g class="carta-tappa" data-tappa-pin="2" transform="translate(902 236)"><circle r="30" /><text dy="12">3</text></g>
+            <g class="carta-tappa" data-tappa-pin="3" transform="translate(1252 480)"><circle r="30" /><text dy="12">4</text></g>
+            <g class="carta-tappa" data-tappa-pin="4" transform="translate(1668 196)"><circle r="30" /><text dy="12">5</text></g>
 
             <!-- il Principe (dal pack) viaggia sulla rotta -->
-            <g class="barca" data-barca transform="translate(895 232)">
+            <g class="barca" data-barca transform="translate(415 690)">
               <g class="barca-scala">
                 <path class="principe-puntale" d="M-9,-18 L0,0 L9,-18 Z" />
                 <circle class="principe-anello" cx="0" cy="-48" r="38" />
@@ -136,17 +128,7 @@
 
         <ol class="tappe" data-tappe>
           <li class="tappa" data-tappa>
-            <p class="tappa-n">Tappa 1 di 5 · Oceano Atlantico</p>
-            <div class="tappa-pack">
-              <img class="pack" src="assets/img/pack/pack-nasello-480.webp" srcset="assets/img/pack/pack-nasello-480.webp 480w, assets/img/pack/pack-nasello-900.webp 900w" sizes="(max-width: 860px) 7.5rem, 15rem" alt="Busta Il Principe Pescatore: Nasello atlantico, filetti, 1 kg" width="480" height="531" decoding="async">
-            </div>
-            <div class="tappa-testo">
-              <h3 class="h3">Nasello atlantico <span class="tappa-sub">filetti</span></h3>
-              <p>Magro, leggero e dal gusto delicato, perfetto anche per i più piccoli. In padella con i pomodorini è pronto in pochi minuti.</p>
-            </div>
-          </li>
-          <li class="tappa" data-tappa>
-            <p class="tappa-n">Tappa 2 di 5 · Cile</p>
+            <p class="tappa-n">Tappa 1 di 5 · Cile, Oceano Pacifico</p>
             <div class="tappa-pack">
               <img class="pack" src="assets/img/pack/pack-cozze-mezzo-guscio-480.webp" srcset="assets/img/pack/pack-cozze-mezzo-guscio-480.webp 480w, assets/img/pack/pack-cozze-mezzo-guscio-900.webp 900w" sizes="(max-width: 860px) 7.5rem, 15rem" alt="Busta Il Principe Pescatore: Cozze cilene a mezzo guscio, cotte, 500 g" width="480" height="531" decoding="async">
             </div>
@@ -156,13 +138,23 @@
             </div>
           </li>
           <li class="tappa" data-tappa>
-            <p class="tappa-n">Tappa 3 di 5 · Pacifico del Nord</p>
+            <p class="tappa-n">Tappa 2 di 5 · Oceano Atlantico</p>
             <div class="tappa-pack">
-              <img class="pack" src="assets/img/pack/pack-salmone-keta-480.webp" srcset="assets/img/pack/pack-salmone-keta-480.webp 480w, assets/img/pack/pack-salmone-keta-900.webp 900w" sizes="(max-width: 860px) 7.5rem, 15rem" alt="Busta Il Principe Pescatore: Salmone Keta, fette, 450 g" width="480" height="531" decoding="async">
+              <img class="pack" src="assets/img/pack/pack-nasello-480.webp" srcset="assets/img/pack/pack-nasello-480.webp 480w, assets/img/pack/pack-nasello-900.webp 900w" sizes="(max-width: 860px) 7.5rem, 15rem" alt="Busta Il Principe Pescatore: Nasello atlantico, filetti, 1 kg" width="480" height="531" decoding="async">
             </div>
             <div class="tappa-testo">
-              <h3 class="h3">Salmone Keta <span class="tappa-sub">fette</span></h3>
-              <p>Salmone del Pacifico in fette, da cuocere in padella o al forno con patate e pomodorini.</p>
+              <h3 class="h3">Nasello atlantico <span class="tappa-sub">filetti</span></h3>
+              <p>Magro, leggero e dal gusto delicato, perfetto anche per i più piccoli. In padella con i pomodorini è pronto in pochi minuti.</p>
+            </div>
+          </li>
+          <li class="tappa" data-tappa>
+            <p class="tappa-n">Tappa 3 di 5 · Italia</p>
+            <div class="tappa-pack">
+              <img class="pack" src="assets/img/pack/pack-trota-480.webp" srcset="assets/img/pack/pack-trota-480.webp 480w, assets/img/pack/pack-trota-900.webp 900w" sizes="(max-width: 860px) 7.5rem, 15rem" alt="Busta Il Principe Pescatore: Trota iridea salmonata, filetti, 400 g, prodotto italiano" width="480" height="531" decoding="async">
+            </div>
+            <div class="tappa-testo">
+              <h3 class="h3">Trota iridea salmonata <span class="tappa-sub">filetti · prodotto italiano</span></h3>
+              <p>Pronta da scongelare: in padella in pochi minuti o al forno, con le verdure che hai già in frigo.</p>
             </div>
           </li>
           <li class="tappa" data-tappa>
@@ -177,38 +169,25 @@
             </div>
           </li>
           <li class="tappa" data-tappa>
-            <p class="tappa-n">Tappa 5 di 5 · Ritorno in Italia</p>
+            <p class="tappa-n">Tappa 5 di 5 · Pacifico del Nord</p>
             <div class="tappa-pack">
-              <img class="pack" src="assets/img/pack/pack-trota-480.webp" srcset="assets/img/pack/pack-trota-480.webp 480w, assets/img/pack/pack-trota-900.webp 900w" sizes="(max-width: 860px) 7.5rem, 15rem" alt="Busta Il Principe Pescatore: Trota iridea salmonata, filetti, 400 g, prodotto italiano" width="480" height="531" decoding="async">
+              <img class="pack" src="assets/img/pack/pack-salmone-keta-480.webp" srcset="assets/img/pack/pack-salmone-keta-480.webp 480w, assets/img/pack/pack-salmone-keta-900.webp 900w" sizes="(max-width: 860px) 7.5rem, 15rem" alt="Busta Il Principe Pescatore: Salmone Keta, fette, 450 g" width="480" height="531" decoding="async">
             </div>
             <div class="tappa-testo">
-              <h3 class="h3">Trota iridea salmonata <span class="tappa-sub">filetti · prodotto italiano</span></h3>
-              <p>Pronta da scongelare: in padella in pochi minuti o al forno, con le verdure che hai già in frigo.</p>
+              <h3 class="h3">Salmone Keta <span class="tappa-sub">fette</span></h3>
+              <p>Salmone del Pacifico in fette, da cuocere in padella o al forno con patate e pomodorini.</p>
             </div>
           </li>
         </ol>
       </div>
       <p class="wrap rotta-nota">La zona di pesca o il paese di origine sono scritti su ogni busta.</p>
     </div>
-
-    <div class="video-stage" data-video-stage>
-      <figure class="video-frame" data-video-frame>
-        <!-- SOSTITUIRE con <video controls playsinline muted poster="..."> versione 16:9 videowall, 45s -->
-        <div class="video-poster" role="img" aria-label="Placeholder del video Il viaggio del Principe">
-          <span class="video-poster-title">Il viaggio del Principe</span>
-          <span class="video-poster-note">Video 45", 16:9, comprensibile senza audio</span>
-        </div>
-        <button class="play" type="button" aria-label="Riproduci il video">
-          <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
-        </button>
-      </figure>
-    </div>
   </section>
 
-  <!-- ============ LA GAMMA (rail orizzontale su desktop) ============ -->
-  <section class="gamma" id="gamma" data-gamma aria-labelledby="gamma-title">
-    <div class="gamma-inner">
-      <div class="wrap section-head section-head--split gamma-head">
+  <!-- ============ LA GAMMA: le sei buste sul banco, appoggiate sulla cima del pack ============ -->
+  <section class="gamma" id="gamma" aria-labelledby="gamma-title">
+    <div class="wrap">
+      <div class="section-head section-head--split gamma-head">
         <!-- il messaggio della linea, sul nastro blu del logo: è la promessa che vale per tutta la gamma -->
         <p class="claim-tempo">
           <span class="claim-tempo-orologio" aria-hidden="true">
@@ -217,101 +196,88 @@
           <span class="claim-tempo-nastro">Pronti in <strong>5</strong> minuti</span>
         </p>
         <h2 class="h2" id="gamma-title">La gamma in busta</h2>
-        <p>Sei referenze nello stesso formato in busta, già pulite e porzionate. A scaffale si riconoscono dalla pergamena con la corda e dalla padella con il piatto pronto.</p>
-        <div class="gamma-progress" aria-hidden="true"><span data-gamma-progress></span></div>
+        <p>Sei referenze nello stesso formato, già pulite e porzionate. Per ognuna trovi una ricetta più in basso.</p>
       </div>
-
-      <ul class="gamma-track" data-gamma-track>
-        <li class="prodotto" id="prodotto-salmone-keta">
-          <img class="pack" src="assets/img/pack/pack-salmone-keta-480.webp" srcset="assets/img/pack/pack-salmone-keta-480.webp 480w, assets/img/pack/pack-salmone-keta-900.webp 900w" sizes="(max-width: 860px) 72vw, 19rem" alt="Busta Salmone Keta, fette, 450 g" width="480" height="531" loading="lazy" decoding="async">
-          <h3 class="h3">Salmone Keta <span class="prodotto-taglio">fette, congelato</span></h3>
-          <dl class="specs">
-            <div><dt>Peso netto</dt><dd>450 g</dd></div>
-            <div><dt>Porzioni</dt><dd>3</dd></div>
-          </dl>
-          <p>Salmone del Pacifico in fette: alla griglia, in crosta di mandorle o al forno con patate e pomodorini.</p>
+      <ul class="banco-gamma">
+        <li class="prodotto" id="prodotto-salmone-keta" style="--i:0">
+          <img class="pack" src="assets/img/pack/pack-salmone-keta-480.webp" srcset="assets/img/pack/pack-salmone-keta-480.webp 480w, assets/img/pack/pack-salmone-keta-900.webp 900w" sizes="(max-width: 860px) 42vw, 20rem" alt="Busta Salmone Keta, fette, 450 g" width="480" height="531" loading="lazy" decoding="async">
+          <h3 class="prodotto-nome"><span>Salmone Keta</span></h3>
+          <p class="prodotto-dati">Fette, 450 g</p>
         </li>
-        <li class="prodotto" id="prodotto-pesce-spada">
-          <img class="pack" src="assets/img/pack/pack-pesce-spada-480.webp" srcset="assets/img/pack/pack-pesce-spada-480.webp 480w, assets/img/pack/pack-pesce-spada-900.webp 900w" sizes="(max-width: 860px) 72vw, 19rem" alt="Busta Pesce spada, tranci, 450 g" width="480" height="531" loading="lazy" decoding="async">
-          <h3 class="h3">Pesce spada <span class="prodotto-taglio">tranci, congelato</span></h3>
-          <dl class="specs">
-            <div><dt>Peso netto</dt><dd>450 g</dd></div>
-            <div><dt>Porzioni</dt><dd>2</dd></div>
-          </dl>
-          <p>Tranci già porzionati, perfetti per le ricette mediterranee: in padella con pomodorini e basilico, o alla palermitana.</p>
+        <li class="prodotto" id="prodotto-pesce-spada" style="--i:1">
+          <img class="pack" src="assets/img/pack/pack-pesce-spada-480.webp" srcset="assets/img/pack/pack-pesce-spada-480.webp 480w, assets/img/pack/pack-pesce-spada-900.webp 900w" sizes="(max-width: 860px) 42vw, 20rem" alt="Busta Pesce spada, tranci, 450 g" width="480" height="531" loading="lazy" decoding="async">
+          <h3 class="prodotto-nome"><span>Pesce spada</span></h3>
+          <p class="prodotto-dati">Tranci, 450 g</p>
         </li>
-        <li class="prodotto" id="prodotto-nasello">
-          <img class="pack" src="assets/img/pack/pack-nasello-480.webp" srcset="assets/img/pack/pack-nasello-480.webp 480w, assets/img/pack/pack-nasello-900.webp 900w" sizes="(max-width: 860px) 72vw, 19rem" alt="Busta Nasello atlantico, filetti, 1 kg" width="480" height="531" loading="lazy" decoding="async">
-          <h3 class="h3">Nasello atlantico <span class="prodotto-taglio">filetti, congelato</span></h3>
-          <dl class="specs">
-            <div><dt>Peso netto</dt><dd>1 kg</dd></div>
-            <div><dt>Porzioni</dt><dd>3</dd></div>
-          </dl>
-          <p>Magro e delicato, piace anche ai più piccoli. In molte zone d'Italia lo chiamano merluzzo.</p>
+        <li class="prodotto" id="prodotto-nasello" style="--i:2">
+          <img class="pack" src="assets/img/pack/pack-nasello-480.webp" srcset="assets/img/pack/pack-nasello-480.webp 480w, assets/img/pack/pack-nasello-900.webp 900w" sizes="(max-width: 860px) 42vw, 20rem" alt="Busta Nasello atlantico, filetti, 1 kg" width="480" height="531" loading="lazy" decoding="async">
+          <h3 class="prodotto-nome"><span>Nasello atlantico</span></h3>
+          <p class="prodotto-dati">Filetti, 1 kg</p>
         </li>
-        <li class="prodotto" id="prodotto-trota">
-          <img class="pack" src="assets/img/pack/pack-trota-480.webp" srcset="assets/img/pack/pack-trota-480.webp 480w, assets/img/pack/pack-trota-900.webp 900w" sizes="(max-width: 860px) 72vw, 19rem" alt="Busta Trota iridea salmonata, filetti, 400 g, prodotto italiano" width="480" height="531" loading="lazy" decoding="async">
-          <h3 class="h3">Trota iridea salmonata <span class="prodotto-taglio">filetti, congelata</span></h3>
-          <dl class="specs">
-            <div><dt>Peso netto</dt><dd>400 g</dd></div>
-            <div><dt>Porzioni</dt><dd>2</dd></div>
-          </dl>
-          <p>Prodotto italiano, filetti pronti da scongelare: in padella in pochi minuti o al forno, con le verdure che hai già in frigo.</p>
+        <li class="prodotto" id="prodotto-trota" style="--i:3">
+          <img class="pack" src="assets/img/pack/pack-trota-480.webp" srcset="assets/img/pack/pack-trota-480.webp 480w, assets/img/pack/pack-trota-900.webp 900w" sizes="(max-width: 860px) 42vw, 20rem" alt="Busta Trota iridea salmonata, filetti, 400 g, prodotto italiano" width="480" height="531" loading="lazy" decoding="async">
+          <h3 class="prodotto-nome"><span>Trota iridea salmonata</span></h3>
+          <p class="prodotto-dati">Filetti, 400 g</p>
         </li>
-        <li class="prodotto" id="prodotto-cozze-sgusciate">
-          <img class="pack" src="assets/img/pack/pack-cozze-sgusciate-480.webp" srcset="assets/img/pack/pack-cozze-sgusciate-480.webp 480w, assets/img/pack/pack-cozze-sgusciate-900.webp 900w" sizes="(max-width: 860px) 72vw, 19rem" alt="Busta Cozze cilene sgusciate, cotte, 500 g" width="480" height="531" loading="lazy" decoding="async">
-          <h3 class="h3">Cozze cilene <span class="prodotto-taglio">sgusciate, cotte</span></h3>
-          <dl class="specs">
-            <div><dt>Peso netto</dt><dd>500 g</dd></div>
-            <div><dt>Porzioni</dt><dd>3</dd></div>
-          </dl>
-          <p>Già cotte e sgusciate: si scaldano in pochi minuti nel sugo, nel risotto o con il riso e le patate.</p>
+        <li class="prodotto" id="prodotto-cozze-sgusciate" style="--i:4">
+          <img class="pack" src="assets/img/pack/pack-cozze-sgusciate-480.webp" srcset="assets/img/pack/pack-cozze-sgusciate-480.webp 480w, assets/img/pack/pack-cozze-sgusciate-900.webp 900w" sizes="(max-width: 860px) 42vw, 20rem" alt="Busta Cozze cilene sgusciate, cotte, 500 g" width="480" height="531" loading="lazy" decoding="async">
+          <h3 class="prodotto-nome"><span>Cozze cilene</span></h3>
+          <p class="prodotto-dati">Sgusciate, 500 g</p>
         </li>
-        <li class="prodotto" id="prodotto-cozze-mezzo-guscio">
-          <img class="pack" src="assets/img/pack/pack-cozze-mezzo-guscio-480.webp" srcset="assets/img/pack/pack-cozze-mezzo-guscio-480.webp 480w, assets/img/pack/pack-cozze-mezzo-guscio-900.webp 900w" sizes="(max-width: 860px) 72vw, 19rem" alt="Busta Cozze cilene a mezzo guscio, cotte, 500 g" width="480" height="531" loading="lazy" decoding="async">
-          <h3 class="h3">Cozze cilene <span class="prodotto-taglio">a mezzo guscio, cotte</span></h3>
-          <dl class="specs">
-            <div><dt>Peso netto</dt><dd>500 g</dd></div>
-            <div><dt>Porzioni</dt><dd>3</dd></div>
-          </dl>
-          <p>Non devi aprire nulla: le condisci, le gratini e le porti in tavola, per l'antipasto o l'aperitivo.</p>
+        <li class="prodotto" id="prodotto-cozze-mezzo-guscio" style="--i:5">
+          <img class="pack" src="assets/img/pack/pack-cozze-mezzo-guscio-480.webp" srcset="assets/img/pack/pack-cozze-mezzo-guscio-480.webp 480w, assets/img/pack/pack-cozze-mezzo-guscio-900.webp 900w" sizes="(max-width: 860px) 42vw, 20rem" alt="Busta Cozze cilene a mezzo guscio, cotte, 500 g" width="480" height="531" loading="lazy" decoding="async">
+          <h3 class="prodotto-nome"><span>Cozze cilene</span></h3>
+          <p class="prodotto-dati">A mezzo guscio, 500 g</p>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- ============ DAL FREEZER ALLA TAVOLA ============ -->
-  <section class="section section--pergamena" id="cucina" aria-labelledby="passi-title">
+  <div class="rotta-divisore" aria-hidden="true">
+    <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0,24 C180,6 360,42 540,24 C620,16 660,16 720,24 C780,32 820,32 900,24 C1080,6 1260,42 1440,24" vector-effect="non-scaling-stroke" /></svg>
+    <span class="rotta-divisore-tappa"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></span>
+  </div>
+
+  <!-- ============ DAL FREEZER ALLA TAVOLA: la busta, la padella, il piatto, sulla stessa rotta ============ -->
+  <section class="cucina" id="cucina" aria-labelledby="cucina-title">
     <div class="wrap">
       <div class="section-head section-head--split">
-        <h2 class="h2" id="passi-title">Dal freezer alla tavola</h2>
-        <p>Il pesce esce dalla busta già pulito e porzionato. Nessun passaggio complicato.</p>
+        <h2 class="h2" id="cucina-title">Dal freezer alla tavola</h2>
+        <p>Il pesce esce dalla busta già pulito e porzionato: lo cuoci così com'è e in pochi minuti arriva nel piatto.</p>
       </div>
-      <ol class="passi" data-passi>
-        <li class="passo">
-          <span class="passo-n" aria-hidden="true">1</span>
-          <h3 class="h3">Apri la busta</h3>
-          <p>Prendi le porzioni che ti servono e rimetti il resto in freezer.</p>
-          <span class="passo-tempo">Dal freezer</span>
-        </li>
-        <li class="passo">
-          <span class="passo-n" aria-hidden="true">2</span>
-          <h3 class="h3">In padella o al forno</h3>
-          <p>Molti filetti vanno in padella anche ancora congelati. I tempi di ogni referenza sono sul retro della busta.</p>
-          <span class="passo-tempo">Pochi minuti</span>
-        </li>
-        <li class="passo">
-          <span class="passo-n" aria-hidden="true">3</span>
-          <h3 class="h3">In tavola</h3>
-          <p>Un filo d'olio, una fetta di limone e il contorno che c'è in casa.</p>
-          <span class="passo-tempo">In tavola</span>
-        </li>
-      </ol>
+      <div class="cucina-rotta">
+        <svg class="cucina-linea" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M120,150 C300,40 420,260 600,170 C780,80 900,250 1080,150" vector-effect="non-scaling-stroke" /></svg>
+        <ol class="cucina-passi">
+          <li class="cucina-passo cucina-passo--busta">
+            <figure class="cucina-foto"><img src="assets/img/pack/pack-pesce-spada-900.webp" alt="La busta del pesce spada in tranci, 450 g" width="900" height="1000" loading="lazy" decoding="async"></figure>
+            <span class="cucina-n" aria-hidden="true">1</span>
+            <h3 class="h3">Prendi dalla busta solo i tranci che ti servono</h3>
+            <p>Il resto della confezione resta in freezer per la prossima volta.</p>
+          </li>
+          <li class="cucina-passo cucina-passo--padella">
+            <figure class="cucina-foto"><img src="assets/img/cucina/padella-pesce-spada.webp" alt="Tranci di pesce spada in padella con pomodorini e basilico" width="524" height="524" loading="lazy" decoding="async"></figure>
+            <span class="cucina-n" aria-hidden="true">2</span>
+            <h3 class="h3">Cuocili in padella anche ancora congelati</h3>
+            <p>Bastano un filo d'olio e pochi minuti per lato: i tempi di ogni referenza sono sul retro della busta.</p>
+          </li>
+          <li class="cucina-passo cucina-passo--piatto">
+            <figure class="cucina-foto"><img src="assets/img/cucina/piatto-pesce-spada.webp" alt="Pesce spada nel piatto con limone e insalata" width="800" height="993" loading="lazy" decoding="async"></figure>
+            <span class="cucina-n" aria-hidden="true">3</span>
+            <h3 class="h3">Portalo in tavola con il limone e il contorno di casa</h3>
+            <p>Un'insalata, qualche pomodorino o le patate che hai già in dispensa.</p>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
-  <!-- ============ RICETTE: dal piano editoriale (di esempio, da confermare) ============ -->
-  <section class="section section--carta ricette" id="ricette" aria-labelledby="ricette-title">
+  <div class="rotta-divisore" aria-hidden="true">
+    <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0,24 C180,6 360,42 540,24 C620,16 660,16 720,24 C780,32 820,32 900,24 C1080,6 1260,42 1440,24" vector-effect="non-scaling-stroke" /></svg>
+    <span class="rotta-divisore-tappa"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></span>
+  </div>
+
+  <!-- ============ RICETTE: le schede come i post "salva cena" del piano editoriale (di esempio, da confermare) ============ -->
+  <section class="ricette" id="ricette" aria-labelledby="ricette-title">
     <div class="wrap">
       <div class="section-head section-head--split">
         <h2 class="h2" id="ricette-title">Il Principe ti salva la cena</h2>
@@ -319,14 +285,17 @@
       </div>
       <ul class="ricette-griglia">
         <li class="ricetta">
+          <div class="ricetta-testa">
           <img class="ricetta-piatto" src="assets/img/ricette/piatto-nasello.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
-          <p class="ricetta-rubrica">I consigli del Principe</p>
+            <p class="ricetta-rubrica">I consigli del Principe</p>
+          </div>
+          <div class="ricetta-corpo">
           <h3 class="h3">Nasello in padella con pomodorini e olive</h3>
           <ul class="ricetta-meta">
             <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M10 3h4" /></svg><span class="sr-only">Tempo: </span>15 min</li>
             <li>3 porzioni</li>
           </ul>
-          <p class="ricetta-busta">Con la busta <strong>Nasello atlantico, filetti</strong></p>
+          <p class="ricetta-busta"><img src="assets/img/pack/pack-nasello-480.webp" alt="" width="480" height="531" loading="lazy" decoding="async"><span>Con la busta <strong>Nasello atlantico, filetti</strong></span></p>
           <details class="ricetta-dettagli">
             <summary>Ingredienti e passaggi</summary>
             <p class="ricetta-ingredienti">1 busta di filetti di nasello, 250 g di pomodorini, una manciata di olive, olio extravergine d'oliva, sale.</p>
@@ -337,16 +306,20 @@
             </ol>
             <p class="ricetta-consiglio">Il segreto? Non girarlo: si cuoce nel suo sughetto e resta morbido e succoso.</p>
           </details>
+          </div>
         </li>
         <li class="ricetta">
+          <div class="ricetta-testa">
           <img class="ricetta-piatto" src="assets/img/ricette/piatto-palermitana.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
-          <p class="ricetta-rubrica">Ricetta salva cena</p>
+            <p class="ricetta-rubrica">Ricetta salva cena</p>
+          </div>
+          <div class="ricetta-corpo">
           <h3 class="h3">Pesce spada alla palermitana</h3>
           <ul class="ricetta-meta">
             <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M10 3h4" /></svg><span class="sr-only">Tempo: </span>10 min</li>
             <li>2 porzioni</li>
           </ul>
-          <p class="ricetta-busta">Con la busta <strong>Pesce spada, tranci</strong></p>
+          <p class="ricetta-busta"><img src="assets/img/pack/pack-pesce-spada-480.webp" alt="" width="480" height="531" loading="lazy" decoding="async"><span>Con la busta <strong>Pesce spada, tranci</strong></span></p>
           <details class="ricetta-dettagli">
             <summary>Ingredienti e passaggi</summary>
             <p class="ricetta-ingredienti">1 confezione di tranci di pesce spada Il Principe Pescatore, buccia di mezzo limone, 50 g di prezzemolo, 30 g di finocchietto, 1 spicchio d'aglio, 90 g di pane grattugiato, olio extravergine d'oliva.</p>
@@ -357,16 +330,20 @@
             </ol>
             <p class="ricetta-consiglio">Hai in casa prezzemolo, aglio e un limone? Il Principe Pescatore ti salva la cena: croccante e profumato.</p>
           </details>
+          </div>
         </li>
         <li class="ricetta">
+          <div class="ricetta-testa">
           <img class="ricetta-piatto" src="assets/img/ricette/piatto-cozze-gratinate.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
-          <p class="ricetta-rubrica">Piatto pronto</p>
+            <p class="ricetta-rubrica">Piatto pronto</p>
+          </div>
+          <div class="ricetta-corpo">
           <h3 class="h3">Cozze gratinate</h3>
           <ul class="ricetta-meta">
             <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M10 3h4" /></svg><span class="sr-only">Tempo: </span>8 min</li>
             <li>3 porzioni</li>
           </ul>
-          <p class="ricetta-busta">Con la busta <strong>Cozze cilene a mezzo guscio</strong></p>
+          <p class="ricetta-busta"><img src="assets/img/pack/pack-cozze-mezzo-guscio-480.webp" alt="" width="480" height="531" loading="lazy" decoding="async"><span>Con la busta <strong>Cozze cilene a mezzo guscio</strong></span></p>
           <details class="ricetta-dettagli">
             <summary>Ingredienti e passaggi</summary>
             <p class="ricetta-ingredienti">1 busta di cozze cilene a mezzo guscio, pangrattato, prezzemolo, 1 spicchio d'aglio, pecorino grattugiato, olio extravergine d'oliva, 1 limone.</p>
@@ -377,16 +354,20 @@
             </ol>
             <p class="ricetta-consiglio">Fanno sempre bella figura, per una cena in famiglia o per l'aperitivo.</p>
           </details>
+          </div>
         </li>
         <li class="ricetta">
+          <div class="ricetta-testa">
           <img class="ricetta-piatto" src="assets/img/ricette/piatto-salmone-patate.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
-          <p class="ricetta-rubrica">Ricetta salva cena</p>
+            <p class="ricetta-rubrica">Ricetta salva cena</p>
+          </div>
+          <div class="ricetta-corpo">
           <h3 class="h3">Salmone con patate e pomodorini al forno</h3>
           <ul class="ricetta-meta">
             <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M10 3h4" /></svg><span class="sr-only">Tempo: </span>30 min</li>
             <li>3 porzioni</li>
           </ul>
-          <p class="ricetta-busta">Con la busta <strong>Salmone Keta, fette</strong></p>
+          <p class="ricetta-busta"><img src="assets/img/pack/pack-salmone-keta-480.webp" alt="" width="480" height="531" loading="lazy" decoding="async"><span>Con la busta <strong>Salmone Keta, fette</strong></span></p>
           <details class="ricetta-dettagli">
             <summary>Ingredienti e passaggi</summary>
             <p class="ricetta-ingredienti">1 confezione di fette di salmone Keta Il Principe Pescatore, 3 patate, 300 g di pomodorini, rosmarino secco, 1 limone, 1 spicchio d'aglio, olio extravergine d'oliva.</p>
@@ -397,16 +378,20 @@
             </ol>
             <p class="ricetta-consiglio">Hai in casa patate e pomodorini? Aggiungi il salmone e la cena è pronta da mettere in forno.</p>
           </details>
+          </div>
         </li>
         <li class="ricetta">
+          <div class="ricetta-testa">
           <img class="ricetta-piatto" src="assets/img/ricette/piatto-spaghetti.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
-          <p class="ricetta-rubrica">Il piatto</p>
+            <p class="ricetta-rubrica">Il piatto</p>
+          </div>
+          <div class="ricetta-corpo">
           <h3 class="h3">Spaghetti con crema di piselli, asparagi e cozze</h3>
           <ul class="ricetta-meta">
             <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M10 3h4" /></svg><span class="sr-only">Tempo: </span>15 min</li>
             <li>3 porzioni</li>
           </ul>
-          <p class="ricetta-busta">Con la busta <strong>Cozze cilene sgusciate</strong></p>
+          <p class="ricetta-busta"><img src="assets/img/pack/pack-cozze-sgusciate-480.webp" alt="" width="480" height="531" loading="lazy" decoding="async"><span>Con la busta <strong>Cozze cilene sgusciate</strong></span></p>
           <details class="ricetta-dettagli">
             <summary>Ingredienti e passaggi</summary>
             <p class="ricetta-ingredienti">1 busta di cozze cilene sgusciate, 320 g di spaghetti, 300 g di piselli, 1 mazzo di asparagi, 1 peperoncino fresco, olio extravergine d'oliva, sale.</p>
@@ -417,16 +402,20 @@
             </ol>
             <p class="ricetta-consiglio">Un primo piatto colorato, cremoso e saporito: con le cozze sgusciate ti basta aggiungerle alla ricetta.</p>
           </details>
+          </div>
         </li>
         <li class="ricetta">
+          <div class="ricetta-testa">
           <img class="ricetta-piatto" src="assets/img/ricette/piatto-trota.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
-          <p class="ricetta-rubrica">Bontà e leggerezza</p>
+            <p class="ricetta-rubrica">Bontà e leggerezza</p>
+          </div>
+          <div class="ricetta-corpo">
           <h3 class="h3">Trota salmonata con asparagi e pomodorini</h3>
           <ul class="ricetta-meta">
             <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M10 3h4" /></svg><span class="sr-only">Tempo: </span>8 min</li>
             <li>2 porzioni</li>
           </ul>
-          <p class="ricetta-busta">Con la busta <strong>Trota iridea salmonata, filetti</strong></p>
+          <p class="ricetta-busta"><img src="assets/img/pack/pack-trota-480.webp" alt="" width="480" height="531" loading="lazy" decoding="async"><span>Con la busta <strong>Trota iridea salmonata, filetti</strong></span></p>
           <details class="ricetta-dettagli">
             <summary>Ingredienti e passaggi</summary>
             <p class="ricetta-ingredienti">1 confezione di filetti di trota salmonata (400 g), un mazzo di asparagi o le verdure che hai in frigo, pomodorini, 1 limone, olio extravergine d'oliva, erbe aromatiche.</p>
@@ -437,94 +426,105 @@
             </ol>
             <p class="ricetta-consiglio">Gustosi filetti pronti da scongelare, perfetti per ogni tua ricetta.</p>
           </details>
+          </div>
         </li>
       </ul>
       <p class="ricette-nota">Ricette e foto dal piano editoriale di dicembre, in attesa di approvazione: passaggi e tempi da confermare.</p>
     </div>
   </section>
 
-  <!-- ============ DOVE TROVARLO: riconoscere la busta nel banco ============ -->
-  <section class="section section--carta dove" id="dove" aria-labelledby="dove-title">
-    <div class="wrap dove-grid">
-      <div class="dove-pack" data-dove-pack>
-        <div class="dove-busta" role="img" aria-label="Il fronte della busta del Nasello atlantico, con i tre punti per riconoscerla segnati da 1 a 3">
-          <img class="pack" src="assets/img/pack/pack-nasello-480.webp" srcset="assets/img/pack/pack-nasello-480.webp 480w, assets/img/pack/pack-nasello-900.webp 900w" sizes="(max-width: 860px) 22rem, 30rem" alt="" width="480" height="531" loading="lazy" decoding="async">
-          <span class="segno" style="--x: 15%; --y: 19%" aria-hidden="true">1</span>
-          <span class="segno" style="--x: 8%; --y: 52%" aria-hidden="true">2</span>
-          <span class="segno" style="--x: 86%; --y: 57%" aria-hidden="true">3</span>
-        </div>
+  <!-- ============ COME RICONOSCERLO: la busta vera con i quattro segni ============ -->
+  <section class="riconoscerlo section--nastro" id="riconoscerlo" aria-labelledby="riconoscerlo-title">
+    <div class="wrap">
+      <div class="riconoscerlo-head">
+        <h2 class="h2" id="riconoscerlo-title">Come riconoscerlo</h2>
+        <p>Nel banco surgelati, vicino al pesce, le buste color pergamena si vedono da lontano. Questi sono i quattro segni per non sbagliare.</p>
       </div>
-
-      <div class="dove-copy">
-        <h2 class="h2" id="dove-title">Dove trovarlo</h2>
-        <p class="dove-lead">Nel reparto surgelati del supermercato, insieme al pesce. Le buste sono color pergamena e si riconoscono da lontano.</p>
-        <ol class="segni">
-          <li>
+      <div class="riconoscerlo-grid">
+        <ol class="segni segni--sx">
+          <li class="segno-voce" style="--n:1">
             <span class="segni-n" aria-hidden="true">1</span>
-            <div><h3 class="h4">Il Principe sul nastro blu</h3><p>In alto, con il nome scritto in oro e sotto «Porta il mare sulla tua tavola!».</p></div>
+            <div><h3 class="h4">Il Principe sul nastro blu</h3><p>In alto, il Principe con il pesce in spalla e il nome scritto in oro su un nastro blu notte.</p></div>
           </li>
-          <li>
+          <li class="segno-voce" style="--n:2">
             <span class="segni-n" aria-hidden="true">2</span>
-            <div><h3 class="h4">La pergamena con la corda</h3><p>Lo sfondo color carta antica, con la mappa e una cima che corre lungo il bordo.</p></div>
-          </li>
-          <li>
-            <span class="segni-n" aria-hidden="true">3</span>
-            <div><h3 class="h4">La padella con il piatto pronto</h3><p>Mostra il pesce già cucinato. Il nome del prodotto è scritto in grande, subito sopra.</p></div>
+            <div><h3 class="h4">La pergamena con la cima</h3><p>Lo sfondo color carta antica con la mappa dei mari, e una corda che corre lungo il bordo sinistro.</p></div>
           </li>
         </ol>
-        <!-- SOSTITUIRE con la foto vera del banco surgelati (da Comavicla) -->
-        <figure class="banco" role="img" aria-label="Spazio per la foto del banco surgelati con le buste Principe Pescatore">
-          <span class="banco-titolo">Foto del banco surgelati</span>
-          <span class="banco-nota">Le buste Principe Pescatore a scaffale, nel reparto pesce</span>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PER LA DISTRIBUZIONE (compatta) ============ -->
-  <section class="section section--nastro distribuzione" id="distribuzione" aria-labelledby="distribuzione-title">
-    <div class="wrap distribuzione-grid">
-      <div class="distribuzione-copy">
-        <h2 class="h2" id="distribuzione-title">Per la distribuzione</h2>
-        <p>Principe Pescatore è la linea di Comavicla per la spesa di tutti i giorni. Se lavori per un'insegna e vuoi portarla nel tuo banco surgelati, scarica il brand profile o scrivi al referente commerciale.</p>
-        <p class="distribuzione-fiera">Ci trovi a Marca Bologna 2027, padiglione 00, stand 00.</p>
-      </div>
-      <div class="distribuzione-azioni">
-        <div class="doc-preview" role="img" aria-label="Anteprima provvisoria del brand profile A4">
-          <span class="doc-band">Il Principe Pescatore</span>
-          <span class="doc-title">Brand profile</span>
-          <span class="doc-lines"></span>
-          <span class="doc-waterline"></span>
-          <span class="doc-lines doc-lines--short"></span>
+        <div class="riconoscerlo-busta" role="img" aria-label="Il fronte della busta del Nasello atlantico, con i quattro segni per riconoscerla numerati da 1 a 4">
+          <img class="pack" src="assets/img/pack/pack-nasello-900.webp" alt="" width="900" height="996" loading="lazy" decoding="async">
+          <span class="segno" style="--x: 15%; --y: 19%" aria-hidden="true">1</span>
+          <span class="segno" style="--x: 8%; --y: 62%" aria-hidden="true">2</span>
+          <span class="segno" style="--x: 30%; --y: 44%" aria-hidden="true">3</span>
+          <span class="segno" style="--x: 70%; --y: 66%" aria-hidden="true">4</span>
         </div>
-        <div class="referente">
-          <p class="referente-label">Referente commerciale</p>
-          <p class="referente-nome">Nome Cognome</p>
-          <p><a href="mailto:commerciale@example.com">commerciale@example.com</a></p>
-          <p><a href="tel:+390000000000">+39 000 000 0000</a></p>
-          <!-- SOSTITUIRE href con il PDF definitivo -->
-          <a class="btn btn--oro" href="#" download>Scarica il brand profile (PDF)</a>
-        </div>
+        <ol class="segni segni--dx">
+          <li class="segno-voce" style="--n:3">
+            <span class="segni-n" aria-hidden="true">3</span>
+            <div><h3 class="h4">Il nome del pesce in grande</h3><p>Nome, taglio e la scritta «congelato» stanno a sinistra, in lettere scure ben leggibili.</p></div>
+          </li>
+          <li class="segno-voce" style="--n:4">
+            <span class="segni-n" aria-hidden="true">4</span>
+            <div><h3 class="h4">La padella con il piatto pronto</h3><p>Mostra il pesce già cucinato, con gli ingredienti della ricetta: si capisce subito cosa portare in tavola.</p></div>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
 
 </main>
 
-<!-- ============ FOOTER ============ -->
+<!-- ============ FOOTER: il porto d'arrivo, con i contatti per la distribuzione ============ -->
 <footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-inner">
+  <div class="rotta-divisore rotta-divisore--scuro" aria-hidden="true">
+    <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0,24 C180,6 360,42 540,24 C620,16 660,16 720,24 C780,32 820,32 900,24 C1080,6 1260,42 1440,24" vector-effect="non-scaling-stroke" /></svg>
+    <span class="rotta-divisore-tappa"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" /></svg></span>
+  </div>
+  <div class="wrap footer-grid">
+    <div class="footer-marchio">
       <img class="footer-logo" src="assets/img/logo-principe-700.webp" alt="Il Principe Pescatore" width="700" height="265" loading="lazy">
-      <p class="small">Ragione sociale S.r.l., Via Indirizzo 00, 00000 Città (XX), P. IVA 00000000000</p>
-      <ul class="footer-links">
+      <p>Il pesce surgelato in busta di Comavicla: sei referenze già pulite e porzionate, dal salmone Keta alle cozze cilene, per la spesa di tutti i giorni.</p>
+      <ul class="footer-social">
         <li><a href="#">Instagram</a></li>
         <li><a href="#">Facebook</a></li>
-        <li><a href="#distribuzione">Per la distribuzione</a></li>
-        <li><a href="#">Privacy</a></li>
       </ul>
     </div>
-    <p class="footer-wordmark" aria-hidden="true">Porta il mare sulla tua tavola</p>
+    <nav class="footer-col" aria-labelledby="footer-sito">
+      <h2 class="footer-titolo" id="footer-sito">Nel sito</h2>
+      <ul class="footer-lista">
+        <li><a href="#viaggio">Il viaggio del Principe</a></li>
+        <li><a href="#gamma">La gamma in busta</a></li>
+        <li><a href="#cucina">Dal freezer alla tavola</a></li>
+        <li><a href="#ricette">Le ricette</a></li>
+        <li><a href="#riconoscerlo">Come riconoscerlo</a></li>
+      </ul>
+    </nav>
+    <div class="footer-col footer-distribuzione" id="distribuzione">
+      <h2 class="footer-titolo">Per la distribuzione</h2>
+      <p>Lavori per un'insegna e vuoi Principe Pescatore nel tuo banco surgelati? Scrivi al referente commerciale o scarica il brand profile.</p>
+      <p class="referente-nome">Nome Cognome, referente commerciale</p>
+      <ul class="footer-lista">
+        <li><a href="mailto:commerciale@example.com">commerciale@example.com</a></li>
+        <li><a href="tel:+390000000000">+39 000 000 0000</a></li>
+      </ul>
+      <!-- SOSTITUIRE href con il PDF definitivo -->
+      <a class="btn btn--oro btn--sm" href="#" download>Scarica il brand profile (PDF)</a>
+    </div>
+    <div class="footer-col footer-fiera">
+      <h2 class="footer-titolo">A Marca Bologna 2027</h2>
+      <p>Il 13 e 14 gennaio 2027 a BolognaFiere: ci trovi al padiglione 00, stand 00.</p>
+      <img class="footer-principe" src="assets/img/principe.webp" alt="" width="277" height="320" loading="lazy">
+    </div>
+  </div>
+  <p class="footer-wordmark" aria-hidden="true">Porta il mare sulla tua tavola</p>
+  <div class="footer-base">
+    <div class="wrap footer-base-inner">
+      <p>Ragione sociale S.r.l., Via Indirizzo 00, 00000 Città (XX), P. IVA 00000000000</p>
+      <ul class="footer-social">
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Cookie</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
 

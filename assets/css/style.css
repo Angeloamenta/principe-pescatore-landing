@@ -146,7 +146,7 @@ html.lenis, html.lenis body { height: auto; }
 .section--nastro a { color: var(--crema); }
 
 /* ---------- Tipografia ---------- */
-.hero-title, .h2, .footer-wordmark, .video-poster-title, .banco-titolo {
+.hero-title, .h2, .footer-wordmark {
   font-family: var(--font-display);
   font-weight: 400;              /* Young Serif ha un solo peso: niente grassetto finto */
   letter-spacing: -0.01em;
@@ -269,14 +269,6 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
   mix-blend-mode: screen;
   opacity: 0.12;
 }
-.hero-attesa-nota {
-  position: absolute; right: var(--gutter); top: calc(var(--header-h) + var(--s-5));
-  padding: var(--s-1) var(--s-3);
-  border: 1px dashed rgba(251, 243, 223, 0.5);
-  border-radius: 999px;
-  font-size: var(--fs-small); font-weight: 600;
-  color: var(--crema-2);
-}
 .hero-media.is-playing .hero-attesa { opacity: 0; }
 /* velo per leggere il testo su qualsiasi inquadratura: più scuro a sinistra e in alto, dove ci sono header e titolo */
 .hero::before {
@@ -329,11 +321,12 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
    abbastanza piccole da lasciare libero il galeone */
 .hero-pack {
   /* larghezza legata anche all'altezza dello schermo: sui portatili bassi le buste si rimpiccioliscono */
-  --pack: clamp(6.5rem, min(12vw, 19svh), 15rem);
+  --pack: clamp(8rem, min(15.5vw, 27svh), 19rem);
   /* nel flusso, sotto il testo: margin-top auto le spinge in fondo ma non possono mai finire sui bottoni */
-  position: relative; margin-top: auto; padding-bottom: clamp(0.75rem, 3vh, 2.25rem); z-index: 2;   /* sopra il velo e la sfumatura del fondo */
-  display: flex; justify-content: center; align-items: flex-end; gap: 3vw;
-  margin-inline: 0; margin-bottom: 0; padding-inline: 0; padding-top: var(--s-5);   /* spazio minimo sotto i bottoni */
+  position: relative; margin-top: auto; padding-bottom: 0; z-index: 2;   /* sopra il velo e la sfumatura del fondo */
+  display: flex; justify-content: center; align-items: flex-end; gap: 1.6vw;
+  /* il fondo delle buste esce dal bordo basso dello schermo (la hero taglia): più grandi, sempre sotto i bottoni */
+  margin-inline: 0; margin-bottom: calc(var(--pack) * -0.24); padding-inline: 0; padding-top: var(--s-5);
   list-style: none;
 }
 /* disposte ad arco, come un ventaglio: --c è la distanza dal centro della fila (-2,5 … 2,5 con sei buste);
@@ -404,7 +397,7 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
   /* più largo del resto della pagina: la mappa deve leggersi come nella hero */
   max-width: 100rem;
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 2fr);
   gap: var(--s-7);
   align-items: center;
 }
@@ -412,9 +405,9 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
 .carta {
   display: block;
   width: 100%;
-  aspect-ratio: 1800 / 929;
+  aspect-ratio: 1430 / 800;
   height: auto;
-  overflow: visible;
+  overflow: hidden;   /* la carta è ritagliata sui mari della rotta: il resto del planisfero non deve uscire */
   font-family: var(--font-cond);
   background: var(--pergamena) var(--tex-pergamena) center / cover;
   border-radius: var(--r-media);
@@ -429,9 +422,6 @@ html.js .site-header:not(.is-scrolled) .btn--primary { background: var(--oro-chi
 html.js .rotta-mask { stroke-dashoffset: 1; }
 html.js.no-scroll-motion .rotta-mask { stroke-dashoffset: 0; }
 
-.carta-ancora { fill: none; stroke: var(--seppia); stroke-width: 3.5; stroke-linecap: round; transition: stroke 250ms ease; }
-.carta-casa.is-reached .carta-ancora { stroke: var(--oro-chiaro); }
-.carta-bordo-rotta path { fill: none; stroke: var(--corallo); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
 .carta-tappa circle { r: 30px; fill: var(--carta); stroke: var(--seppia); stroke-width: 3; transition: fill 250ms ease, stroke 250ms ease; }
 .carta-tappa text { fill: var(--seppia); font-family: var(--font-display); font-size: 32px; text-anchor: middle; }
 .carta-tappa.is-reached circle { fill: var(--nastro); stroke: var(--nastro); }
@@ -486,58 +476,45 @@ html.js.no-scroll-motion .rotta-mask { stroke-dashoffset: 0; }
 .rotta.is-pinned .tappa-pack .pack { transform: rotate(-2deg); }
 .tappa-pack .pack { filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.35)); }
 
-/* il video si allarga con lo scroll */
-.video-stage { padding-bottom: var(--section-y); }
-.video-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: 92vh;
-  overflow: hidden;
-  transform-origin: 50% 0;
-  will-change: transform;
-}
-.video-poster {
-  position: absolute; inset: 0;
-  display: grid; align-content: end;
-  gap: var(--s-2);
-  padding: clamp(1.5rem, 5vw, 4rem);
-  background:
-    radial-gradient(110% 90% at 80% 8%, rgba(226, 184, 95, 0.3), transparent 55%),
-    linear-gradient(to bottom, var(--nastro-chiaro) 0%, var(--nastro-scuro) 100%);
-}
-.video-poster-title { font-size: clamp(2.5rem, 8vw, 7rem); color: var(--oro-chiaro); max-width: 11ch; }
-.video-poster-note { font-family: var(--font-cond); font-size: var(--fs-small); color: var(--crema-2); }
-.play {
-  position: absolute; left: 50%; top: 50%;
+/* ==========================================================================
+   DIVISORE — un tratto della rotta corallo della carta, con la rosa dei venti al centro.
+   Separa le sezioni chiare al posto dei cambi di sfondo.
+   ========================================================================== */
+.rotta-divisore { position: relative; height: 3rem; margin-inline: auto; max-width: calc(var(--wrap) + var(--gutter) * 2); padding-inline: var(--gutter); --anello: var(--carta); }
+.rotta-divisore > svg { width: 100%; height: 100%; overflow: visible; }
+.rotta-divisore path { fill: none; stroke: var(--corallo); stroke-width: 3; stroke-dasharray: 14 10; stroke-linecap: round; }
+.rotta-divisore-tappa {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
   display: grid; place-items: center;
-  width: clamp(4rem, 8vw, 6rem); height: clamp(4rem, 8vw, 6rem);
-  translate: -50% -50%;
-  border: 3px solid var(--corallo); border-radius: 50%;
-  background: var(--crema); color: var(--nastro);
-  cursor: pointer;
-  transition: transform 160ms var(--ease-out);
+  width: 2.75rem; aspect-ratio: 1; border-radius: 50%;
+  background: var(--nastro);
+  box-shadow: 0 0 0 5px var(--anello), 0 0 0 7px var(--corallo);
 }
-.play:active { transform: scale(0.94); }
-/* su telefono il poster è basso: il bottone al centro finiva sopra il titolo, lo spostiamo in alto a destra */
-@media (max-width: 600px) {
-  .play { left: auto; right: var(--s-4); top: var(--s-4); translate: none; }
+.rotta-divisore-tappa svg { width: 62%; fill: var(--oro-chiaro); }
+.rotta-divisore--scuro { --anello: var(--nastro-scuro); }
+
+/* le sezioni chiare stanno tutte sulla carta pulita: niente texture dietro al testo */
+body { background: var(--carta); }
+
+/* --- il bottone oro (nastro del logo) --- */
+.btn--oro { background: var(--oro-chiaro); color: var(--nastro); }
+.section--nastro a.btn--oro, .site-footer a.btn--oro { color: var(--nastro); }
+@media (hover: hover) and (pointer: fine) {
+  .btn--oro:hover { background: var(--crema); }
 }
 
+/* ---------- Busta: il fronte ufficiale del pack, scontornato con la sua ombra ---------- */
+.pack { display: block; width: 100%; height: auto; }
+
 /* ==========================================================================
-   GAMMA — rail orizzontale con i pack veri
+   GAMMA — le sei buste sul banco, appoggiate sulla cima del pack, col nome sul nastro
    ========================================================================== */
-.gamma {
-  overflow: hidden;
-  background:
-    linear-gradient(rgba(246, 233, 200, 0.72), rgba(246, 233, 200, 0.72)),
-    var(--tex-pergamena) center bottom / cover;
-}
-.gamma-inner { padding-block: clamp(2.5rem, 5vw, 4rem) var(--section-y); }
-.gamma.is-pinned .gamma-inner {
-  min-height: 100vh;
-  display: flex; flex-direction: column; justify-content: center;
-  padding-block: calc(var(--header-h) + var(--s-5)) var(--s-6);
+.gamma { position: relative; padding-block: var(--section-y); overflow: hidden; isolation: isolate; }
+/* la carta dei mari appena accennata dietro al banco */
+.gamma::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--tex-mappa) center 30% / min(140rem, 160%) auto no-repeat;
+  opacity: 0.09; mix-blend-mode: multiply; pointer-events: none;
 }
 /* "Pronti in 5 minuti": nastro blu con le code a rondine come il logo, orologio nel cerchio corallo del pack */
 .claim-tempo {
@@ -572,261 +549,250 @@ html.js.no-scroll-motion .rotta-mask { stroke-dashoffset: 0; }
   filter: drop-shadow(0 8px 10px rgba(60, 36, 21, 0.35));
 }
 .claim-tempo-nastro strong { font-weight: 400; font-size: 1.45em; line-height: 0; color: var(--carta); vertical-align: -0.08em; }
-.gamma-progress { grid-column: 1 / -1; height: 2px; background: var(--linea); display: none; }
-.gamma-progress span { display: block; height: 100%; background: var(--corallo); transform: scaleX(0); transform-origin: left center; }
-.gamma.is-pinned .gamma-progress { display: block; }
-/* nel pin tutto deve stare in una schermata: la larghezza delle card la calcola il JS (fitGammaCards) */
-.gamma.is-pinned .gamma-head { margin-bottom: var(--s-5); }
-.gamma.is-pinned .prodotto { flex-basis: var(--card-w, 19rem); }
-.gamma.is-pinned .prodotto > p {
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-/* schermi bassi: senza la descrizione, così la busta resta grande */
-.gamma.is-compact .prodotto > p { display: none; }
 
-.gamma-track {
-  display: flex;
-  gap: clamp(1.25rem, 3vw, 3rem);
-  padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scrollbar-color: var(--seppia-2) transparent;
-  padding-block: var(--s-4);
-}
-.gamma-track::after { content: ""; flex: 0 0 1px; }
-.gamma.is-pinned .gamma-track { overflow: visible; scroll-snap-type: none; }
+.gamma-head { margin-bottom: clamp(3rem, 6vw, 4.5rem); }
 
-.prodotto {
-  container-type: inline-size;
-  position: relative;
-  flex: 0 0 clamp(15rem, 21vw, 19rem);
-  scroll-snap-align: start;
-  display: flex; flex-direction: column;
+.banco-gamma {
+  --gap-x: clamp(1.5rem, 4vw, 4rem);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(3.5rem, 6vw, 5rem) var(--gap-x);
 }
-.prodotto .h3 { margin: var(--s-4) 0 var(--s-3); }
-.prodotto-taglio { display: block; margin-top: 2px; font-family: var(--font-text); font-size: var(--fs-body); font-weight: 700; color: var(--seppia-2); }
-.prodotto > p { color: var(--seppia-2); margin-top: var(--s-3); }
-.specs { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); padding-block: var(--s-3); border-block: 1px solid var(--linea); }
-.specs dt { font-family: var(--font-cond); font-size: var(--fs-small); color: var(--seppia-2); }
-.specs dd { font-family: var(--font-cond); font-weight: 700; font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
-
-/* ---------- Busta: il fronte ufficiale del pack, scontornato con la sua ombra ---------- */
-.pack { display: block; width: 100%; height: auto; }
-
-/* ==========================================================================
-   PASSI
-   ========================================================================== */
-.passi { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
-.passo { position: relative; }
-/* la cima tratteggiata che lega i numeri (un tratto per passo, così la texture resta visibile) */
-.passo:not(:last-child)::after {
-  content: "";
-  position: absolute; top: 3.6rem; left: 6.5rem; right: calc(var(--s-6) * -1);
-  border-top: 2px dashed rgba(60, 36, 21, 0.4);
+.prodotto { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.prodotto .pack {
+  position: relative; z-index: 1;
+  width: min(100%, 17.5rem);
+  margin-bottom: -0.55rem;                 /* la busta poggia sulla cima, non sopra il vuoto */
+  filter: drop-shadow(0 18px 16px rgba(60, 36, 21, 0.35));
+  rotate: -2deg;
 }
-.passo-n {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-size: clamp(6rem, 11vw, 9rem); line-height: 0.75;
-  color: transparent;
-  -webkit-text-stroke: 2px var(--seppia);
-}
-.passo .h3 { margin-top: var(--s-5); }
-.passo p { margin-top: var(--s-2); color: var(--seppia-2); max-width: 22rem; }
-.passo-tempo {
-  display: inline-block;
-  margin-top: var(--s-4);
-  padding: var(--s-1) var(--s-3);
+.prodotto:nth-child(even) .pack { rotate: 2deg; }
+/* la cima del pack: corda intrecciata, continua da una busta all'altra della stessa fila */
+.prodotto::before {
+  content: ""; order: 1;
+  align-self: stretch; height: 0.75rem;
+  margin-inline: calc(var(--gap-x) / -2);
   border-radius: 999px;
-  background: var(--nastro); color: var(--crema);
-  font-family: var(--font-cond); font-size: var(--fs-small); font-weight: 700; font-variant-numeric: tabular-nums;
+  background: repeating-linear-gradient(-58deg, #8A5E2A 0 3px, var(--corda) 3px 8px, #D9A85E 8px 10px, var(--corda) 10px 13px);
+  box-shadow: 0 6px 8px -4px rgba(60, 36, 21, 0.45);
 }
+.prodotto-nome { order: 2; margin-top: var(--s-5); font-weight: 400; }
+/* il nome sul nastro blu con le code a rondine, come nel logo */
+.prodotto-nome span {
+  display: inline-block;
+  padding: 0.45em 1.35em;
+  background: linear-gradient(var(--nastro-chiaro), var(--nastro) 55%, var(--nastro-scuro));
+  color: var(--oro-chiaro);
+  font-family: var(--font-display); font-size: clamp(1.125rem, 1.7vw, 1.4rem); line-height: 1.1;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.6em) 50%, 100% 100%, 0 100%, 0.6em 50%);
+}
+.prodotto-dati { order: 3; margin-top: var(--s-2); font-weight: 700; color: var(--seppia-2); }
 
 /* ==========================================================================
-   RICETTE — una per busta, il piatto della confezione esce dalla card
+   DAL FREEZER ALLA TAVOLA — busta, padella, piatto legati dalla rotta tratteggiata
    ========================================================================== */
-.ricette-griglia {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(3rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem);
-  padding-top: clamp(3rem, 6vw, 5rem);
+.cucina { padding-block: var(--section-y); }
+.cucina-rotta { position: relative; }
+.cucina-linea { position: absolute; inset: 4% 0 auto; width: 100%; height: 46%; z-index: 0; overflow: visible; }
+.cucina-linea path { fill: none; stroke: var(--corallo); stroke-width: 3; stroke-dasharray: 14 10; stroke-linecap: round; opacity: 0.8; }
+.cucina-passi { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+/* passi sfalsati come le tappe di una rotta, non tre card in fila */
+.cucina-passo--padella { margin-top: clamp(4rem, 9vw, 8rem); }
+.cucina-passo--piatto { margin-top: clamp(1rem, 2vw, 2rem); }
+.cucina-foto { display: grid; place-items: center; aspect-ratio: 1; }
+.cucina-foto img { max-height: 100%; width: auto; }
+.cucina-passo--busta .cucina-foto img { width: 84%; height: auto; rotate: -5deg; filter: drop-shadow(0 22px 20px rgba(60, 36, 21, 0.4)); }
+/* la padella nell'anello corallo, come la finestra del pack */
+.cucina-passo--padella .cucina-foto img {
+  width: 88%; height: auto; border-radius: 50%;
+  box-shadow: 0 0 0 0.55rem var(--carta), 0 0 0 0.9rem var(--corallo), 0 30px 40px -18px rgba(36, 22, 12, 0.6);
 }
+/* il piatto: una foto stampata, appoggiata storta */
+.cucina-passo--piatto .cucina-foto img {
+  width: 82%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  padding: 0.55rem; background: #fff; border-radius: var(--r-ui);
+  rotate: 3deg; box-shadow: 0 26px 34px -18px rgba(36, 22, 12, 0.55);
+}
+.cucina-n {
+  display: grid; place-items: center;
+  width: 3rem; aspect-ratio: 1; margin: calc(var(--s-6) * -1) 0 0 var(--s-4);
+  position: relative; z-index: 2;
+  border-radius: 50%; border: 3px solid var(--carta);
+  background: var(--nastro); color: var(--oro-chiaro);
+  font-family: var(--font-display); font-size: 1.4rem; line-height: 1;
+  box-shadow: 0 6px 14px -6px rgba(8, 30, 58, 0.7);
+}
+.cucina-passo .h3 { margin-top: var(--s-4); }
+.cucina-passo p { margin-top: var(--s-2); color: var(--seppia-2); max-width: 24rem; }
+
+/* ==========================================================================
+   RICETTE — schede come i post "salva cena": pergamena sopra, nastro blu sotto
+   ========================================================================== */
+.ricette { padding-block: var(--section-y); }
+.ricette-griglia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }
 .ricetta {
-  --piatto: 11rem;
-  position: relative;
   display: flex; flex-direction: column;
-  padding: calc(var(--piatto) * 0.62 + var(--s-3)) var(--s-5) var(--s-5);
-  border-radius: var(--r-media);
-  background: var(--carta);
-  box-shadow: 0 0 0 1px rgba(60, 36, 21, 0.12), 0 22px 34px -26px rgba(60, 36, 21, 0.6);
+  border-radius: var(--r-media); overflow: hidden;
+  background: var(--nastro); color: var(--crema);
+  box-shadow: 0 28px 40px -28px rgba(8, 30, 58, 0.75);
+}
+.ricetta-testa {
+  position: relative; display: grid; place-items: center;
+  aspect-ratio: 5 / 4;
+  background: var(--pergamena) var(--tex-pergamena) center / cover;
+}
+/* l'onda blu che taglia la pergamena, come nelle grafiche del piano editoriale */
+.ricetta-testa::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 34%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C90,10 170,100 260,52 C320,22 370,34 400,46 L400,100 L0,100 Z' fill='%230D2C52'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
 }
 .ricetta-piatto {
-  position: absolute; top: 0; left: var(--s-5);
-  width: var(--piatto); height: auto;
-  translate: 0 -38%;
-  border-radius: 50%;
-  box-shadow: 0 0 0 0.4rem var(--carta), 0 18px 26px -12px rgba(36, 22, 12, 0.6);
+  position: relative; z-index: 1;
+  width: 74%; height: auto; translate: 0 10%;
+  filter: drop-shadow(0 20px 18px rgba(8, 30, 58, 0.55));
 }
-.ricetta-rubrica { font-size: var(--fs-small); font-weight: 800; color: var(--corallo-scuro); }
-.ricetta .h3 { margin-top: var(--s-1); }
-.ricetta-meta { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); }
+/* la rubrica è un nastro appuntato sull'angolo, come il timbro "Ricetta salva cena" */
+.ricetta-rubrica {
+  position: absolute; z-index: 2; left: 0; top: var(--s-4);
+  padding: 0.35em 1.3em 0.35em 0.9em;
+  background: var(--nastro); color: var(--oro-chiaro);
+  font-family: var(--font-display); font-size: 0.9375rem; line-height: 1.1;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.55em) 50%, 100% 100%, 0 100%);
+  box-shadow: 0 6px 10px -6px rgba(8, 30, 58, 0.6);
+}
+.ricetta-corpo { display: flex; flex-direction: column; flex: 1; padding: var(--s-3) var(--s-5) var(--s-5); }
+.ricetta .h3 { color: var(--oro-chiaro); }
+.ricetta-meta { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-3); }
 .ricetta-meta li {
   display: inline-flex; align-items: center; gap: 0.35rem;
-  padding: 0.2rem var(--s-3);
-  border-radius: 999px;
-  background: var(--pergamena-chiara);
-  font-size: var(--fs-small); font-weight: 800;
-  font-variant-numeric: tabular-nums;
+  padding: 0.15rem var(--s-3); border-radius: 999px;
+  background: rgba(243, 227, 189, 0.12); color: var(--crema);
+  font-size: var(--fs-small); font-weight: 800; font-variant-numeric: tabular-nums;
 }
-.ricetta-meta li:first-child { background: var(--nastro); color: var(--crema); }
 .ricetta-meta svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-.ricetta-busta { margin-top: var(--s-3); font-size: var(--fs-small); color: var(--seppia-2); }
-.ricetta-busta strong { font-weight: 800; color: var(--seppia); }
+.ricetta-busta { display: flex; align-items: center; gap: var(--s-3); margin-top: var(--s-4); font-size: var(--fs-small); color: var(--crema-2); }
+.ricetta-busta img { flex: none; width: 2.75rem; height: auto; rotate: -6deg; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.35)); }
+.ricetta-busta strong { font-weight: 800; color: var(--crema); }
 .ricetta-dettagli { margin-top: auto; padding-top: var(--s-4); }
 .ricetta-dettagli summary {
   display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
-  min-height: 2.75rem;
-  border-top: 1px solid var(--linea);
-  font-weight: 800; color: var(--nastro);
-  cursor: pointer;
-  list-style: none;
+  min-height: 2.75rem; border-top: 1px solid rgba(243, 227, 189, 0.18);
+  font-weight: 800; color: var(--oro-chiaro); cursor: pointer; list-style: none;
 }
 .ricetta-dettagli summary::-webkit-details-marker { display: none; }
 .ricetta-dettagli summary::after {
-  content: ""; flex: none;
-  width: 0.6rem; height: 0.6rem;
+  content: ""; flex: none; width: 0.6rem; height: 0.6rem;
   border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor;
-  rotate: 45deg; translate: 0 -25%;
-  transition: rotate 200ms var(--ease-out);
+  rotate: 45deg; translate: 0 -25%; transition: rotate 200ms var(--ease-out);
 }
 .ricetta-dettagli[open] summary::after { rotate: 225deg; translate: 0 15%; }
-.ricetta-ingredienti { margin-top: var(--s-2); font-size: var(--fs-small); color: var(--seppia-2); }
+.ricetta-ingredienti { margin-top: var(--s-2); font-size: var(--fs-small); color: var(--crema-2); }
 .ricetta-passi { counter-reset: passo; display: grid; gap: var(--s-2); margin-top: var(--s-4); }
 .ricetta-passi li { counter-increment: passo; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: var(--s-2); font-size: 0.9375rem; line-height: 1.5; }
 .ricetta-passi li::before {
-  content: counter(passo);
-  display: grid; place-items: center;
-  width: 1.5rem; aspect-ratio: 1; margin-top: 0.1rem;
-  border-radius: 50%;
-  background: var(--nastro); color: var(--oro-chiaro);
+  content: counter(passo); display: grid; place-items: center;
+  width: 1.5rem; aspect-ratio: 1; margin-top: 0.1rem; border-radius: 50%;
+  background: var(--oro-chiaro); color: var(--nastro);
   font-family: var(--font-display); font-size: 0.8125rem;
 }
-.ricetta-consiglio { margin-top: var(--s-4); padding-left: var(--s-3); border-left: 3px solid var(--corallo); font-style: italic; font-size: 0.9375rem; color: var(--seppia-2); }
+.ricetta-consiglio { margin-top: var(--s-4); font-style: italic; font-size: 0.9375rem; color: var(--crema-2); }
 .ricette-nota { margin-top: var(--s-6); font-size: var(--fs-small); color: var(--seppia-2); }
 
-/* anteprima del PDF disegnata in CSS */
-.doc-preview {
-  --doc-w: 6.5rem;
-  --doc-pad: calc(var(--doc-w) * 0.09);
-  display: flex; flex-direction: column; gap: calc(var(--doc-w) * 0.05);
-  width: var(--doc-w);
-  font-size: var(--doc-w);
-  aspect-ratio: 210 / 297;
-  padding: 0 var(--doc-pad) var(--doc-pad);
-  background: var(--pergamena-chiara);
-  box-shadow: 0 16px 30px -18px rgba(60, 36, 21, 0.6), 0 1px 3px rgba(60, 36, 21, 0.2);
-  transform: rotate(-3deg);
-}
-.doc-band {
-  margin: 0 calc(var(--doc-pad) * -1); padding: 0.06em var(--doc-pad);
-  background: var(--nastro); color: var(--oro-chiaro);
-  font-family: var(--font-display); text-transform: uppercase; font-size: 0.085em; line-height: 1;
-}
-.doc-title { font-family: var(--font-display); text-transform: uppercase; font-size: 0.12em; line-height: 0.95; color: var(--seppia); }
-.doc-lines { flex: 1; background: repeating-linear-gradient(to bottom, rgba(60, 36, 21, 0.18) 0 calc(var(--doc-w) * 0.024), transparent calc(var(--doc-w) * 0.024) calc(var(--doc-w) * 0.06)); }
-.doc-lines--short { flex: 0 0 22%; margin-right: 30%; }
-.doc-waterline { height: calc(var(--doc-w) * 0.025); margin: 0 calc(var(--doc-pad) * -1); background: var(--corallo); }
-
 /* ==========================================================================
-   DOVE TROVARLO — la busta vera con i tre segni per riconoscerla
+   COME RICONOSCERLO — la busta al centro, i quattro segni ai lati
    ========================================================================== */
-.dove-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(2.5rem, 6vw, 6rem);
-  align-items: center;
+.riconoscerlo { position: relative; padding-block: var(--section-y); overflow: hidden; isolation: isolate; }
+.riconoscerlo::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--tex-mappa) center / min(150rem, 180%) auto no-repeat;
+  opacity: 0.07; mix-blend-mode: screen; pointer-events: none;
 }
-.dove-pack { container-type: inline-size; max-width: 30rem; width: 100%; justify-self: center; }
-.dove-busta { position: relative; transform: rotate(-2.5deg); }
+.riconoscerlo-head { max-width: 46rem; margin: 0 auto clamp(2.5rem, 5vw, 4rem); text-align: center; }
+.riconoscerlo-head p { margin-top: var(--s-4); font-size: var(--fs-lead); line-height: 1.5; color: var(--crema-2); }
+.riconoscerlo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.riconoscerlo-busta { position: relative; rotate: -2deg; }
+/* un alone d'oro dietro la busta: è il centro della sezione */
+.riconoscerlo-busta::before {
+  content: ""; position: absolute; inset: 8% -6%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(226, 184, 95, 0.35), transparent);
+}
+.riconoscerlo-busta .pack { filter: drop-shadow(0 30px 30px rgba(0, 0, 0, 0.5)); }
 .segno {
-  position: absolute; z-index: 3;
-  left: var(--x); top: var(--y);
-  translate: -50% -50%;
-  display: grid; place-items: center;
-  width: 2.75rem; aspect-ratio: 1;
-  border: 3px solid var(--crema);
-  border-radius: 50%;
-  background: var(--nastro); color: var(--oro-chiaro);
+  position: absolute; z-index: 3; left: var(--x); top: var(--y); translate: -50% -50%;
+  display: grid; place-items: center; width: 2.75rem; aspect-ratio: 1;
+  border: 3px solid var(--carta); border-radius: 50%;
+  background: var(--corallo); color: var(--carta);
   font-family: var(--font-display); font-size: 1.35rem; line-height: 1;
-  box-shadow: 0 6px 14px -6px rgba(8, 30, 58, 0.7);
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.7);
 }
-.dove-copy .h2 { color: var(--seppia); }
-.dove-lead { margin-top: var(--s-5); font-size: var(--fs-lead); line-height: 1.5; color: var(--seppia-2); max-width: 32rem; }
-.segni { display: grid; gap: var(--s-5); margin-top: var(--s-6); }
-.segni li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: var(--s-4); align-items: start; }
+.segni { display: grid; gap: clamp(1.75rem, 4vw, 3rem); }
+.segno-voce { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: var(--s-4); align-items: start; }
+/* a sinistra il numero sta dalla parte della busta */
+.segni--sx .segno-voce { grid-template-columns: minmax(0, 1fr) 2.75rem; text-align: right; }
+.segni--sx .segni-n { order: 2; }
 .segni-n {
-  display: grid; place-items: center;
-  width: 2.75rem; aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--nastro); color: var(--oro-chiaro);
+  display: grid; place-items: center; width: 2.75rem; aspect-ratio: 1; border-radius: 50%;
+  background: var(--corallo); color: var(--carta);
   font-family: var(--font-display); font-size: 1.35rem; line-height: 1;
 }
-.segni p { margin-top: var(--s-1); color: var(--seppia-2); }
-.banco {
-  display: grid; align-content: end; gap: var(--s-1);
-  margin-top: var(--s-7);
-  aspect-ratio: 16 / 7;
-  padding: var(--s-5);
-  border: 2px dashed rgba(60, 36, 21, 0.4);
-  border-radius: var(--r-media);
-  background: rgba(251, 243, 223, 0.6);
-}
-.banco-titolo { font-size: clamp(1.5rem, 2.6vw, 2.1rem); color: var(--seppia); }
-.banco-nota { font-family: var(--font-cond); font-size: var(--fs-small); font-weight: 500; color: var(--seppia-2); }
+.segno-voce .h4 { color: var(--oro-chiaro); }
+.segno-voce p { margin-top: var(--s-1); color: var(--crema-2); }
 
 /* ==========================================================================
-   PER LA DISTRIBUZIONE — fascia compatta prima del footer
+   FOOTER — esteso: marchio, pagine, distribuzione, fiera; il claim in grande a chiudere
    ========================================================================== */
-.distribuzione { padding-block: clamp(3.5rem, 7vw, 5.5rem); }
-.distribuzione-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: var(--s-6) clamp(2rem, 6vw, 5rem);
-  align-items: center;
+.site-footer { --focus: var(--oro-chiaro); position: relative; isolation: isolate; overflow: hidden; background: var(--nastro-scuro); color: var(--crema-2); padding-top: var(--s-6); }
+.site-footer::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--tex-mappa) center 20% / min(140rem, 170%) auto no-repeat;
+  opacity: 0.06; mix-blend-mode: screen; pointer-events: none;
 }
-.distribuzione .h2 { font-size: clamp(2.25rem, 4.2vw, 3.25rem); }
-.distribuzione-copy > p { margin-top: var(--s-4); color: var(--crema-2); max-width: 36rem; }
-.distribuzione-copy > .distribuzione-fiera { color: var(--crema); font-family: var(--font-cond); font-weight: 700; }
-.distribuzione-azioni { display: flex; align-items: center; gap: var(--s-6); }
-.distribuzione .doc-preview { flex: 0 0 auto; }
-.referente p + p { margin-top: 2px; }
-.referente-label { font-family: var(--font-cond); font-size: var(--fs-small); font-weight: 700; color: var(--crema-2); }
-.referente-nome { font-weight: 600; }
-.referente .btn { margin-top: var(--s-4); }
-/* su blu il bottone prende l'oro delle lettere del nastro */
-.btn--oro { background: var(--oro-chiaro); color: var(--nastro); }
-.section--nastro a.btn--oro { color: var(--nastro); }
-@media (hover: hover) and (pointer: fine) {
-  .btn--oro:hover { background: var(--crema); }
+.site-footer a { color: var(--crema); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .site-footer a:not(.btn):hover { color: var(--oro-chiaro); text-decoration: underline; } }
+.footer-grid {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--s-7) clamp(1.5rem, 4vw, 3.5rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem) var(--s-6);
 }
-
-/* ==========================================================================
-   FOOTER
-   ========================================================================== */
-.site-footer { --focus: var(--oro-chiaro); background: #24160C; color: #D9C6A0; padding-top: var(--s-7); overflow: hidden; }
-.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4) var(--s-6); }
-.footer-logo { width: 13rem; height: auto; }
-.footer-links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-family: var(--font-cond); font-weight: 500; }
-.site-footer a { color: var(--crema); }
-.site-footer .small { flex-basis: 100%; order: 3; color: #B9A47D; }
+.footer-logo { width: 14rem; height: auto; }
+.footer-marchio p { margin-top: var(--s-4); max-width: 24rem; }
+.footer-titolo { font-family: var(--font-display); font-weight: 400; font-size: 1.375rem; line-height: 1.2; color: var(--oro-chiaro); margin-bottom: var(--s-4); }
+.footer-lista { display: grid; gap: var(--s-2); font-weight: 600; }
+.footer-col > p { margin-bottom: var(--s-3); }
+.footer-distribuzione .referente-nome { color: var(--crema); font-weight: 700; margin-bottom: var(--s-2); }
+.footer-distribuzione .btn { margin-top: var(--s-5); }
+.footer-social { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-5); font-weight: 700; }
+.footer-principe { width: 7.5rem; height: auto; margin-top: var(--s-5); rotate: 5deg; filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.5)); }
 .footer-wordmark {
-  margin-top: var(--s-7);
-  font-size: min(5.6vw, 5.2rem);   /* il claim intero sta nella larghezza del contenuto */
-  line-height: 0.8;
-  white-space: nowrap;
-  color: #3D2716;
-  transform: translateY(0.1em);
+  padding-inline: var(--gutter);
+  font-size: min(6.1vw, 6.4rem); line-height: 1; text-align: center; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(226, 184, 95, 0.5);
+  margin-bottom: calc(var(--s-4) * -1);
+}
+.footer-base { position: relative; border-top: 1px solid rgba(243, 227, 189, 0.14); background: rgba(0, 0, 0, 0.18); }
+.footer-base-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-6); padding-block: var(--s-4); font-size: var(--fs-small); color: #9FB1C9; }
+.footer-base .footer-social { margin-top: 0; }
+
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .banco-gamma { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cucina-linea { display: none; }
+  .cucina-passi { grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
+  .cucina-passo--padella, .cucina-passo--piatto { margin-top: 0; }
+  .cucina-foto { max-width: 20rem; }
+  .ricette-griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .riconoscerlo-grid { grid-template-columns: minmax(0, 1fr); }
+  .riconoscerlo-busta { order: -1; width: min(100%, 20rem); justify-self: center; }
+  .segni--sx .segno-voce { grid-template-columns: 2.75rem minmax(0, 1fr); text-align: left; }
+  .segni--sx .segni-n { order: 0; }
+}
+@media (max-width: 560px) {
+  .ricette-griglia { grid-template-columns: minmax(0, 1fr); }
+  .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .claim-tempo-nastro { font-size: 1.3rem; }
+  .claim-tempo-orologio { width: 3.75rem; }
+  .prodotto-nome span { font-size: 1rem; padding-inline: 1.1em; }
 }
 
 /* ==========================================================================
@@ -837,18 +803,9 @@ html.js.no-scroll-motion .rotta-mask { stroke-dashoffset: 0; }
   .hero-video { object-position: 68% center; }
   /* il testo sta sopra le vele: velo più pieno in alto */
   .hero::before { background: linear-gradient(to bottom, rgba(8, 30, 58, 0.78) 0%, rgba(8, 30, 58, 0.6) 50%, rgba(8, 30, 58, 0) 72%); }
-  .hero-pack { --pack: 34vw; --arco: 0.35; padding-bottom: var(--s-3); gap: var(--s-3); justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-top: var(--s-6); }
+  .hero-pack { --pack: 40vw; --arco: 0.35; margin-bottom: calc(var(--pack) * -0.18); gap: var(--s-3); justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-top: var(--s-6); }
   .hero-pack::-webkit-scrollbar { display: none; }
   .hero-pack-voce { scroll-snap-align: center; }
-  .dove-grid, .distribuzione-grid { grid-template-columns: minmax(0, 1fr); }
-  .dove-pack { max-width: 22rem; }
-  /* su schermo stretto: titolo e testo prima, poi la busta, poi i tre segni */
-  .dove-copy { display: contents; }
-  .dove-copy .h2 { order: 1; }
-  .dove-lead { order: 2; margin-top: calc(var(--s-6) * -1 + var(--s-2)); }
-  .dove-pack { order: 3; }
-  .segni { order: 4; margin-top: 0; }
-  .banco { order: 5; margin-top: 0; }
   .main-nav { display: none; }
   .header-inner { justify-content: space-between; }
   .section-head--split { grid-template-columns: minmax(0, 1fr); }
@@ -861,41 +818,19 @@ html.js.no-scroll-motion .rotta-mask { stroke-dashoffset: 0; }
   /* la carta è stretta: segnaposti e Principe più grandi per restare leggibili */
   .carta-tappa circle { r: 50px; stroke-width: 5; }
   .carta-tappa text { font-size: 58px; translate: 0 8px; }
-  .barca-scala { transform: scale(2.6); }
-  .prodotto { flex-basis: 72vw; }
-  .ricette-griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gamma-track { scroll-padding-inline: var(--gutter); }
-  .passi { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
-  .passo:not(:last-child)::after { top: 6.4rem; left: 2.7rem; right: auto; bottom: calc(var(--s-7) * -1 + 0.5rem); border-top: 0; border-left: 2px dashed rgba(60, 36, 21, 0.4); }
-  .passo { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: var(--s-4); }
-  .passo-n { grid-row: span 4; font-size: 6rem; text-align: center; }
-  .passo .h3 { margin-top: 0; }
-  .passo-tempo { justify-self: start; }
+  .barca-scala { transform: scale(2.1); }
 }
 
 @media (max-width: 560px) {
-  .claim-tempo-nastro { font-size: 1.3rem; }
-  .claim-tempo-orologio { width: 3.75rem; }
   :root { --fs-body: 1rem; --fs-lead: 1.125rem; --header-h: 3.75rem; }
   .brand img { height: 2.5rem; }
   .btn--sm { padding: 0 var(--s-3); font-size: 0.875rem; }
   .actions .btn { flex: 1 1 auto; }
   .carta { border-radius: var(--r-ui); }
-  .footer-logo { width: 10rem; }
-  .distribuzione-azioni { align-items: flex-start; gap: var(--s-5); }
-  .distribuzione .doc-preview { display: none; }
-  .banco { aspect-ratio: 4 / 3; }
-  .ricette-griglia { grid-template-columns: minmax(0, 1fr); }
-  .hero-attesa-nota { left: var(--gutter); right: auto; }
 }
 
 /* schermi bassi (laptop 768px): nel pin la carta e le tappe devono stare in una schermata */
 @media (max-height: 820px) and (min-width: 861px) {
-  .gamma.is-pinned .gamma-head > p:not(.claim-tempo) { display: none; }
-  /* schermi bassi: il nastro sale accanto al titolo, al posto del testo introduttivo */
-  .gamma.is-pinned .gamma-head .h2 { grid-column: 1; grid-row: 1; }
-  .gamma.is-pinned .claim-tempo { grid-column: 2; grid-row: 1; align-self: end; margin-bottom: 0.4rem; }
-  .gamma.is-pinned .claim-tempo-nastro { font-size: clamp(1.3rem, 2.3vw, 2.4rem); }
   .rotta.is-pinned .tappa-pack { width: min(100%, 11rem); }
   .rotta.is-pinned .section-head--split > p { font-size: 1.0625rem; }
 }
@@ -903,5 +838,4 @@ html.js.no-scroll-motion .rotta-mask { stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: reduce) {
   .hero-pack-link img, .hero-pack-link::after { animation: none; }
   .hero-video, .hero-attesa { transition: none; }
-  .video-frame { will-change: auto; }
 }

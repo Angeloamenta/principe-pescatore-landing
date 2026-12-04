@@ -11,9 +11,10 @@ assets/js/main.bundle.js    build di src/main.js (GSAP, ScrollTrigger, Lenis)
 assets/fonts/               font self-hosted (OFL): Young Serif per i titoli, Nunito per i testi
 assets/img/pack/            i 6 pack ufficiali scontornati, 480 e 900 px di larghezza
 assets/img/ricette/         i piatti ritagliati dalla padella di ogni pack (card delle ricette)
+assets/img/cucina/          Dal freezer alla tavola: padella ritagliata dal pack del pesce spada, piatto dal PED (post "Piatto pronto")
 assets/img/                 logo, pergamena, planisfero, ritratto del Principe per la rotta
 assets/video/               il video del galeone della hero (desktop e telefono) e il poster
-src/main.js                 orchestrazione: hero, rotta, video, gamma
+src/main.js                 orchestrazione: hero, rotta del Principe, inclinazione delle buste al passaggio del mouse
 ```
 
 ## Il video della hero
@@ -28,8 +29,13 @@ ffmpeg -i originale.mp4 -an -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv42
 ```
 Sul mare galleggiano le sei buste (`.hero-pack`): emergono all'apertura (GSAP), poi ondeggiano in CSS; ognuna porta alla sua scheda (`#prodotto-...`). Con "riduci movimento" stanno ferme.
 
+## Sezioni
+Hero (video e buste) · Il viaggio del Principe (carta inquadrata sui mari della rotta, da ovest a est: Cile, Atlantico, Italia, Oceano Indiano, Pacifico del Nord) · La gamma (buste sulla cima, nome sul nastro) · Dal freezer alla tavola (busta, padella, piatto sulla rotta tratteggiata) · Ricette (schede pergamena e nastro blu, come i post del PED) · Come riconoscerlo (busta con quattro segni) · Footer esteso (pagine, distribuzione, Marca Bologna).
+Tra le sezioni chiare il divisore è un tratto della rotta corallo (`.rotta-divisore`). Nessuna sezione compare con lo scroll: le sole animazioni sono l'ingresso della hero, le buste che galleggiano e la rotta.
+
 ## Backup
-La versione prima del video con le buste è sul branch `backup/prima-del-video-galeone` e online su `/home-2`.
+- Prima della revisione del 4 dicembre: branch `backup/prima-revisione-4dic`.
+- Prima del video con le buste: branch `backup/prima-del-video-galeone`, online su `/home-2`.
 
 ## Modificare il JS
 ```
